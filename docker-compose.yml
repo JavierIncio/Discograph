@@ -1,0 +1,23 @@
+name: discograph
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: discograph_postgres
+    environment:
+      POSTGRES_DB: discograph
+      POSTGRES_USER: discograph
+      POSTGRES_PASSWORD: discograph
+    ports:
+      - "5432:5432"
+    volumes:
+      - discograph-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U discograph -d discograph"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  discograph-pgdata:
