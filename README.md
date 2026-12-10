@@ -619,64 +619,64 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 ### Fase 0 --- Análisis y diseño
 
-- Definir si el producto será un archivo musical general o un inventario de colección física.
-- Cerrar el alcance del MVP.
-- Diseñar el modelo entidad-relación.
-- Definir campos obligatorios y opcionales.
-- Diseñar wireframes.
-- Especificar los primeros contratos API.
+- [x] Definir si el producto será un archivo musical general o un inventario de colección física.
+- [x] Cerrar el alcance del MVP.
+- [x] Diseñar el modelo entidad-relación.
+- [x] Definir campos obligatorios y opcionales.
+- [ ] Diseñar wireframes.
+- [x] Especificar los primeros contratos API.
 
 **Entregable:** especificación funcional, modelo de datos y diseño inicial.
 
 ### Fase 1 --- Base técnica
 
-- Crear proyectos Spring Boot y Angular.
-- Configurar PostgreSQL y Docker Compose.
-- Configurar Flyway.
-- Crear módulos y estructura inicial.
-- Preparar pruebas y documentación OpenAPI.
+- [x] Crear proyectos Spring Boot y Angular.
+- [x] Configurar PostgreSQL y Docker Compose.
+- [x] Configurar Flyway.
+- [x] Crear módulos y estructura inicial.
+- [x] Preparar pruebas y documentación OpenAPI.
 
 **Entregable:** aplicación ejecutable con persistencia configurada.
 
 ### Fase 2 --- Artistas y álbumes
 
-- CRUD de artistas.
-- CRUD de álbumes.
-- Relación muchos a muchos entre artistas y álbumes.
-- Gestión de roles.
-- Listado, búsqueda y paginación.
-- Formularios y páginas de detalle.
+- [ ] CRUD de artistas.
+- [ ] CRUD de álbumes.
+- [ ] Relación muchos a muchos entre artistas y álbumes.
+- [ ] Gestión de roles.
+- [ ] Listado, búsqueda y paginación.
+- [ ] Formularios y páginas de detalle.
 
 **Entregable:** catálogo básico de artistas y álbumes.
 
 ### Fase 3 --- Pistas, ediciones y sellos
 
-- Añadir pistas y ordenarlas.
-- Registrar ediciones.
-- Asociar sellos.
-- Mostrar ediciones en el detalle del álbum.
-- Validar relaciones y datos.
+- [ ] Añadir pistas y ordenarlas.
+- [ ] Registrar ediciones.
+- [ ] Asociar sellos.
+- [ ] Mostrar ediciones en el detalle del álbum.
+- [ ] Validar relaciones y datos.
 
 **Entregable:** catálogo musical con información de lanzamientos.
 
 ### Fase 4 --- Géneros y colecciones
 
-- CRUD de géneros.
-- Clasificación de álbumes.
-- Crear colecciones.
-- Añadir, retirar y ordenar álbumes.
-- Filtros combinados.
+- [ ] CRUD de géneros.
+- [ ] Clasificación de álbumes.
+- [ ] Crear colecciones.
+- [ ] Añadir, retirar y ordenar álbumes.
+- [ ] Filtros combinados.
 
 **Entregable:** biblioteca personal organizada.
 
 ### Fase 5 --- Calidad y publicación
 
-- Completar pruebas unitarias y de integración.
-- Mejorar accesibilidad y responsive design.
-- Añadir datos de demostración.
-- Documentar instalación y uso.
-- Preparar Docker Compose de producción o despliegue.
-- Publicar capturas y descripción del proyecto en el portfolio.
+- [ ] Completar pruebas unitarias y de integración.
+- [ ] Mejorar accesibilidad y responsive design.
+- [ ] Añadir datos de demostración.
+- [ ] Documentar instalación y uso.
+- [ ] Preparar Docker Compose de producción o despliegue.
+- [ ] Publicar capturas y descripción del proyecto en el portfolio.
 
 **Entregable:** MVP terminado y presentable.
 
@@ -684,14 +684,14 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 Elegir según el interés real:
 
-- MusicBrainz.
-- Importación y exportación CSV.
-- Estadísticas.
-- Inventario físico.
-- Valoraciones y reseñas.
-- Historial de adquisiciones.
-- Relaciones entre artistas.
-- Comparación de ediciones.
+- [ ] MusicBrainz.
+- [ ] Importación y exportación CSV.
+- [ ] Estadísticas.
+- [ ] Inventario físico.
+- [ ] Valoraciones y reseñas.
+- [ ] Historial de adquisiciones.
+- [ ] Relaciones entre artistas.
+- [ ] Comparación de ediciones.
 
 ---
 
