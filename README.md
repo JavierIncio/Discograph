@@ -432,37 +432,30 @@ Pantallas sencillas para consultar, crear, editar y eliminar elementos de clasif
 
 Una propuesta de endpoints para el MVP:
 
-Método Endpoint Descripción
-
----
-
-`GET` `/api/albums` Listar y filtrar álbumes
-`POST` `/api/albums` Crear álbum
-`GET` `/api/albums/{id}` Consultar álbum
-`PUT` `/api/albums/{id}` Actualizar álbum
-`DELETE` `/api/albums/{id}` Eliminar álbum
-
-`GET` `/api/artists` Listar y buscar artistas
-`POST` `/api/artists` Crear artista
-`GET` `/api/artists/{id}` Consultar artista
-`PUT` `/api/artists/{id}` Actualizar artista
-
-`GET` `/api/albums/{id}/releases` Consultar ediciones
-`POST` `/api/albums/{id}/releases` Añadir edición
-`GET` `/api/releases/{id}` Consultar edición
-`PUT` `/api/releases/{id}` Actualizar edición
-
-`GET` `/api/genres` Listar géneros
-`POST` `/api/genres` Crear género
-
-`GET` `/api/labels` Listar sellos
-`POST` `/api/labels` Crear sello
-
-`GET` `/api/collections` Listar colecciones
-`POST` `/api/collections` Crear colección
-`GET` `/api/collections/{id}` Consultar colección
-`POST` `/api/collections/{id}/albums` Añadir álbum
-`DELETE` `/api/collections/{id}/albums/{albumId}` Retirar álbum
+| Método   | Endpoint                                 | Descripción              |
+| -------- | ---------------------------------------- | ------------------------ |
+| `GET`    | `/api/albums`                            | Listar y filtrar álbumes |
+| `POST`   | `/api/albums`                            | Crear álbum              |
+| `GET`    | `/api/albums/{id}`                       | Consultar álbum          |
+| `PUT`    | `/api/albums/{id}`                       | Actualizar álbum         |
+| `DELETE` | `/api/albums/{id}`                       | Eliminar álbum           |
+| `GET`    | `/api/artists`                           | Listar y buscar artistas |
+| `POST`   | `/api/artists`                           | Crear artista            |
+| `GET`    | `/api/artists/{id}`                      | Consultar artista        |
+| `PUT`    | `/api/artists/{id}`                      | Actualizar artista       |
+| `GET`    | `/api/albums/{id}/releases`              | Consultar ediciones      |
+| `POST`   | `/api/albums/{id}/releases`              | Añadir edición           |
+| `GET`    | `/api/releases/{id}`                     | Consultar edición        |
+| `PUT`    | `/api/releases/{id}`                     | Actualizar edición       |
+| `GET`    | `/api/genres`                            | Listar géneros           |
+| `POST`   | `/api/genres`                            | Crear género             |
+| `GET`    | `/api/labels`                            | Listar sellos            |
+| `POST`   | `/api/labels`                            | Crear sello              |
+| `GET`    | `/api/collections`                       | Listar colecciones       |
+| `POST`   | `/api/collections`                       | Crear colección          |
+| `GET`    | `/api/collections/{id}`                  | Consultar colección      |
+| `POST`   | `/api/collections/{id}/albums`           | Añadir álbum             |
+| `DELETE` | `/api/collections/{id}/albums/{albumId}` | Retirar álbum            |
 
 Ejemplos de consultas:
 
@@ -753,6 +746,8 @@ Una versión terminada de Discograph debería permitir demostrar:
 
 La fortaleza del proyecto estará en la coherencia del modelo de dominio y en una experiencia de catalogación cómoda. No necesita una arquitectura distribuida ni un gran número de funcionalidades para resultar sólido.
 
+---
+
 ## 14. Definición recomendada del MVP
 
 Para mantener el alcance controlado, la primera entrega debería incluir:
@@ -771,3 +766,10 @@ Para mantener el alcance controlado, la primera entrega debería incluir:
 Dejaría la autenticación, MusicBrainz, el inventario físico avanzado y las estadísticas para después de tener ese flujo completo.
 
 **Criterio de finalización:** el usuario puede introducir manualmente un álbum, asociar sus artistas, pistas, género y edición, encontrarlo mediante búsqueda y filtros, y organizarlo en una colección. Todo ello debe funcionar sin depender de servicios externos.
+
+---
+
+## 15. Desarrollo local
+
+Instrucciones de instalación, arranque, pruebas y convenciones en
+[`docs/development.md`](docs/development.md).
