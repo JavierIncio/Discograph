@@ -1,0 +1,13 @@
+<main class="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center gap-4 px-6 text-center">
+  <h1 class="text-4xl font-bold tracking-tight">Discograph</h1>
+
+  @if (ping(); as response) {
+  <p class="text-emerald-400">Backend conectado · {{ response.application }} · {{ response.status }}</p>
+  }
+  @else if (error(); as message) {
+  <p class="text-red-400">{{ message }}</p>
+  }
+  @else {
+  <p class="text-slate-400">Conectando con el backend...</p>
+  }
+</main>
