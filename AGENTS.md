@@ -29,11 +29,13 @@ marcha y tests verdes.
 - Repositorio: `D:\_REPOSITORIOS\Discograph`, rama `main`.
 - Producto: archivo musical personal (no streaming ni red social). Monolito
   modular Spring Boot + Angular + PostgreSQL.
-- **Estado: Fases 0 y 1 completadas.** Siguiente: Fase 2 (artistas y álbumes).
-- Último commit conocido: `9f517fd docs: update format roadmap -> checkbox`.
+- **Estado: Fase 2 en curso.** Backend `artist` implementado (CRUD, búsqueda,
+  paginación y errores RFC 7807); faltan sus tests de integración.
+- Último commit conocido: `d3c60be docs: add project memory and working protocol`.
   (Actualizar este hash al final de cada sesión.)
-- Árbol de trabajo limpio en esa fecha. Los checkboxes del roadmap están en
-  `README.md` §11.
+- Sesión 2026-12-11: backend `artist` implementado (CRUD, búsqueda, paginación
+  y errores RFC 7807); siguiente tarea, sus tests de integración.
+- Los checkboxes del roadmap están en `README.md` §11.
 
 ## Stack y versiones verificadas
 
@@ -61,6 +63,17 @@ marcha y tests verdes.
   (`spring-boot-starter-webmvc-test`, `-data-jpa-test`, etc.).
 - `spring-boot-starter-test` ya incluye `json-path`, `jsonassert`, Mockito,
   AssertJ y Hamcrest; no añadirlos por separado.
+- Boot 4.2 usa **Hibernate 7.4.15** y **Jackson 3** (`tools.jackson`). El mapeo
+  nativo de `JSONB` es `@JdbcTypeCode(SqlTypes.JSON)` sobre
+  `Map<String, String>`.
+- Las columnas `CHAR(n)` (p. ej. `country_code`) necesitan
+  `@JdbcTypeCode(SqlTypes.CHAR)`; un `String` sin anotar se valida como
+  `VARCHAR` y `ddl-auto: validate` falla.
+- El binder de Spring parte por comas los valores de `List<String>` **y**
+  `String[]`: `?sort=name,asc` llega como `["name", "asc"]`. Para paginación
+  usar el argumento `Pageable` (su resolver lee los parámetros en crudo; ya
+  activo vía `DataWebAutoConfiguration`) y validar tamaño y lista blanca de
+  `sort` en `PageRequests`.
 
 ### Gotcha de npm 11.19 (allowlist de scripts)
 
@@ -83,18 +96,20 @@ marcha y tests verdes.
 ```text
 src/main/java/com/discograph/
 ├── DiscographApplication.java
-├── shared/web/            PingController (smoke test actual)
-└── shared/future: config/, exception/
+├── artist/                model/, repository/, dto/, service/, controller/
+├── shared/exception/      excepciones + GlobalExceptionHandler (RFC 7807)
+├── shared/web/            PingController, PageResponse, PageRequests
+└── shared/future: config/
 src/main/resources/
 ├── application.yml
 └── db/migration/V1__initial_schema.sql
 ```
 
-Módulos previstos: `artist`, `album`, `release`, `track`, `label`, `genre`,
-`collection` (cada uno con `controller`, `service`, `repository`, `dto`,
-`model`). Reglas: DTOs separados de entidades JPA; un controlador **no** accede
-a repositorios de otro módulo; `ddl-auto: validate`, `open-in-view: false`,
-timestamps UTC.
+Módulos: `artist` (backend completo) y, pendientes, `album`, `release`,
+`track`, `label`, `genre`, `collection` (cada uno con `controller`, `service`,
+`repository`, `dto`, `model`). Reglas: DTOs separados de entidades JPA; un
+controlador **no** accede a repositorios de otro módulo; `ddl-auto: validate`,
+`open-in-view: false`, timestamps UTC.
 
 ### Frontend (`frontend/`)
 
@@ -150,6 +165,9 @@ Fuente de verdad: `docs/api-contract.md`.
   `{ "status": "OK", "application": "discograph", "timestamp": "..." }`.
   **Ojo:** el literal es `"OK"` en mayúsculas y el test lo verifica. Si se
   cambia a `"ok"`, actualizar `PingControllerIntegrationTest`.
+- Implementado: `GET/POST /api/artists` y `GET/PUT/DELETE /api/artists/{id}`
+  (POST `201` + `Location`; `DELETE` `204`; `409` si hay participaciones).
+  Pendiente `GET /api/artists/{id}/albums`.
 
 ## Estado de fases
 
@@ -161,17 +179,24 @@ Fuente de verdad: `docs/api-contract.md`.
   - Angular 22 + Tailwind 4 + proxy; `/api/ping` visible desde el navegador.
   - Tests: backend `2` (Testcontainers + MockMvc), frontend `2` (Vitest).
   - `docs/development.md` con arranque, BD, tests y troubleshooting.
-- **Fase 2 — artistas y álbumes: siguiente.**
+- **Fase 2 — artistas y álbumes: en curso.**
+  - Backend `artist`: entidad, repositorio, DTOs, servicio y controlador con
+    búsqueda, paginación y `sort` con lista blanca; errores RFC 7807
+    centralizados. **Faltan los tests de integración del contrato.**
+  - Tests backend: `9` (base + repositorio de artista + `PageRequests`).
+  - Frontend `artist` y backend `album` sin empezar.
 - Fases 3–6 sin empezar.
 
 ## Próximo paso acordado (Fase 2)
 
-Orden propuesto, un paso verificable cada vez:
-
-1. **Backend `artist` completo**: entidad JPA, repositorio, DTOs (request/
-   response), servicio, controlador, validación, paginación/búsqueda y `sort`
-   con lista blanca; `ProblemDetail` centralizado en `shared/exception`;
-   tests de integración con Testcontainers.
+1. **Tests de integración de `artist`** (paso inmediato):
+   `ArtistControllerIntegrationTest` con Testcontainers y MockMvc cubriendo
+   `POST` 201 + `Location`, detalle, listado con `search`/`artistType`,
+   `sort=name,asc` (regresión del binder), `sort` inválido → 400, validación →
+   400 con `errors`, 404, `PUT` 200 y `DELETE` 204. Limpiar la tabla entre
+   tests (`deleteAll` en `@BeforeEach`) y comprobar que el `409` por
+   participaciones se prueba cuando exista el módulo `album` (o insertando filas
+   con `JdbcTemplate`). Criterio: `.\mvnw.cmd test` verde.
 2. **Frontend `artist`**: listado con búsqueda, formulario reactivo y detalle.
 3. **Backend `album`**: agregado con `AlbumArtist`, `AlbumGenre` y pistas.
 4. **Frontend `album`**: biblioteca con filtros, formulario por secciones y
