@@ -1,0 +1,76 @@
+<section class="mx-auto max-w-3xl px-6 py-10">
+  <div class="mb-8">
+    <a
+      routerLink="/artists"
+      class="text-sm text-slate-400 transition hover:text-slate-200"
+    >← Volver a artistas</a>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando artista...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (artist(); as current) {
+  <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">{{ current.artistType }}</p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">{{ current.name }}</h1>
+        @if (current.sortName) {
+        <p class="mt-1 text-sm text-slate-400">Orden: {{ current.sortName }}</p>
+        }
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          [routerLink]="['/artists', current.id, 'edit']"
+          class="rounded-md border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+        >
+          Editar
+        </a>
+        <button
+          type="button"
+          (click)="deleteArtist()"
+          [disabled]="deleting()"
+          class="rounded-md border border-red-900 px-4 py-2 text-sm font-medium text-red-300 transition hover:bg-red-950/40 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {{ deleting() ? 'Eliminando...' : 'Eliminar' }}
+        </button>
+      </div>
+    </div>
+
+    <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-slate-400">País</dt>
+        <dd class="mt-1 text-slate-100">{{ current.countryCode ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-400">Periodo</dt>
+        <dd class="mt-1 text-slate-100">{{ current.beginDate ?? '?' }} – {{ current.endDate ?? 'presente' }}</dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-slate-400">Biografía</dt>
+        <dd class="mt-1 whitespace-pre-line text-slate-100">{{ current.biography || '—' }}</dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-slate-400">Imagen</dt>
+        <dd class="mt-1 break-all text-slate-100">{{ current.imageUrl || '—' }}</dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-slate-400">IDs externos</dt>
+        <dd class="mt-1 text-slate-100">
+          @if (current.externalIds && (current.externalIds | keyvalue).length > 0) {
+          <ul class="space-y-1">
+            @for (entry of current.externalIds | keyvalue; track entry.key) {
+            <li><span class="text-slate-400">{{ entry.key }}:</span> {{ entry.value }}</li>
+            }
+          </ul>
+          } @else {
+          —
+          }
+        </dd>
+      </div>
+    </dl>
+  </div>
+  }
+</section>

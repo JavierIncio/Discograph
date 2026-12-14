@@ -1,13 +1,21 @@
-<main class="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center gap-4 px-6 text-center">
-  <h1 class="text-4xl font-bold tracking-tight">Discograph</h1>
+<div class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="border-b border-slate-800 bg-slate-950/90">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a
+        routerLink="/artists"
+        class="text-lg font-semibold tracking-tight text-slate-100"
+      >Discograph</a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a
+          routerLink="/artists"
+          routerLinkActive="text-emerald-400"
+          class="text-slate-300 transition hover:text-slate-100"
+        >Artistas</a>
+      </nav>
+    </div>
+  </header>
 
-  @if (ping(); as response) {
-  <p class="text-emerald-400">Backend conectado · {{ response.application }} · {{ response.status }}</p>
-  }
-  @else if (error(); as message) {
-  <p class="text-red-400">{{ message }}</p>
-  }
-  @else {
-  <p class="text-slate-400">Conectando con el backend...</p>
-  }
-</main>
+  <main>
+    <router-outlet />
+  </main>
+</div>
