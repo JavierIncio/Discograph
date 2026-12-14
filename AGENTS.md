@@ -29,13 +29,12 @@ marcha y tests verdes.
 - Repositorio: `D:\_REPOSITORIOS\Discograph`, rama `main`.
 - Producto: archivo musical personal (no streaming ni red social). Monolito
   modular Spring Boot + Angular + PostgreSQL.
-- **Estado: Fase 2 en curso.** Backend `artist` implementado (CRUD, búsqueda,
-  paginación y errores RFC 7807); faltan sus tests de integración.
-- Último commit conocido: `d3c60be docs: add project memory and working protocol`.
+- **Estado: Fase 2 en curso.** `artist` completo (backend + frontend). Siguiente:
+  backend `album`.
+- Último commit conocido: `6aaea44 feat(frontend): add artist list and form pages`.
   (Actualizar este hash al final de cada sesión.)
-- Sesión 2026-12-11: backend `artist` implementado (CRUD, búsqueda, paginación
-  y errores RFC 7807); siguiente tarea, sus tests de integración.
-- Los checkboxes del roadmap están en `README.md` §11.
+- Árbol limpio. Los checkboxes del roadmap están en `README.md` §11 (no marcar
+  hasta cerrar la feature completa).
 
 ## Stack y versiones verificadas
 
@@ -89,6 +88,11 @@ marcha y tests verdes.
 - No tocar la configuración global `~/.npmrc`; el `package.json` del proyecto
   tiene prioridad.
 
+### Gotcha Angular standalone
+
+- Los pipes/directivas usados en plantilla deben importarse en `imports` del
+  componente (`KeyValuePipe` para `| keyvalue`, `RouterLink` para enlaces, etc.).
+
 ## Arquitectura
 
 ### Backend (`backend/`)
@@ -117,8 +121,11 @@ controlador **no** accede a repositorios de otro módulo; `ddl-auto: validate`,
 - `src/app/core/api/ping.service.ts` es el primer servicio; `provideHttpClient()`
   en `app.config.ts`.
 - Proxy de desarrollo en `proxy.conf.json` (`/api` → `localhost:8080`).
-- Pendiente definir estructura de features en Fase 2 (propuesta:
-  `features/artist`, `features/album`, `shared/ui`).
+- Feature `artist`: `features/artists/` con `artist.model.ts`, `artist.service.ts`,
+  `artists-page` (listado/búsqueda), `artist-form-page` (alta/edición) y
+  `artist-detail-page` (detalle/borrado). Rutas: `/artists`, `/artists/new`,
+  `/artists/:id`, `/artists/:id/edit`.
+- Pendiente: `features/album`, `shared/ui`.
 
 ### Infraestructura
 
@@ -180,26 +187,24 @@ Fuente de verdad: `docs/api-contract.md`.
   - Tests: backend `2` (Testcontainers + MockMvc), frontend `2` (Vitest).
   - `docs/development.md` con arranque, BD, tests y troubleshooting.
 - **Fase 2 — artistas y álbumes: en curso.**
-  - Backend `artist`: entidad, repositorio, DTOs, servicio y controlador con
-    búsqueda, paginación y `sort` con lista blanca; errores RFC 7807
-    centralizados. **Faltan los tests de integración del contrato.**
-  - Tests backend: `9` (base + repositorio de artista + `PageRequests`).
-  - Frontend `artist` y backend `album` sin empezar.
+  - `artist` completo: backend (CRUD, búsqueda, paginación, `sort` whitelist,
+    RFC 7807) + frontend (listado, alta, detalle, edición, borrado). Tests
+    backend 18. `GET /api/artists/{id}/albums` queda pendiente (requiere
+    `album`).
+  - Siguiente: backend `album` (agregado con `AlbumArtist`, `AlbumGenre`,
+    `Track` + `TrackArtist`).
+  - Luego: frontend `album`.
 - Fases 3–6 sin empezar.
 
 ## Próximo paso acordado (Fase 2)
 
-1. **Tests de integración de `artist`** (paso inmediato):
-   `ArtistControllerIntegrationTest` con Testcontainers y MockMvc cubriendo
-   `POST` 201 + `Location`, detalle, listado con `search`/`artistType`,
-   `sort=name,asc` (regresión del binder), `sort` inválido → 400, validación →
-   400 con `errors`, 404, `PUT` 200 y `DELETE` 204. Limpiar la tabla entre
-   tests (`deleteAll` en `@BeforeEach`) y comprobar que el `409` por
-   participaciones se prueba cuando exista el módulo `album` (o insertando filas
-   con `JdbcTemplate`). Criterio: `.\mvnw.cmd test` verde.
-2. **Frontend `artist`**: listado con búsqueda, formulario reactivo y detalle.
-3. **Backend `album`**: agregado con `AlbumArtist`, `AlbumGenre` y pistas.
-4. **Frontend `album`**: biblioteca con filtros, formulario por secciones y
+1. **Backend `album` — paso 3.1 (persistencia mínima)**:
+   crear modelo JPA `Album` + `AlbumArtist` (+ `AlbumArtistId`), y
+   `AlbumRepository`; test de integración que persista un álbum con un artista
+   `PRIMARY` y verifique el roundtrip (y `ddl-auto: validate`).
+   Criterio: `.\mvnw.cmd test` verde. Tras esto ampliar a `Track`/`AlbumGenre`
+   y luego DTOs/servicio/controlador según `docs/api-contract.md`.
+2. **Frontend `album`**: biblioteca con filtros, formulario por secciones y
    detalle.
 
 Fuera del alcance hasta después del MVP: autenticación, `OwnedRelease`,
