@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AlbumSummary, PageResponse } from './album.model';
+import { AlbumDetail, AlbumRequest, AlbumSummary, PageResponse } from './album.model';
 
 @Injectable({ providedIn: 'root' })
 export class AlbumService {
@@ -16,5 +16,21 @@ export class AlbumService {
     if (params.size !== undefined) httpParams = httpParams.set('size', params.size);
     if (params.sort) httpParams = httpParams.set('sort', params.sort);
     return this.http.get<PageResponse<AlbumSummary>>('/api/albums', { params: httpParams });
+  }
+
+  getById(id: number): Observable<AlbumDetail> {
+    return this.http.get<AlbumDetail>(`/api/albums/${id}`);
+  }
+
+  create(request: AlbumRequest): Observable<AlbumDetail> {
+    return this.http.post<AlbumDetail>('/api/albums', request);
+  }
+
+  update(id: number, request: AlbumRequest): Observable<AlbumDetail> {
+    return this.http.put<AlbumDetail>(`/api/albums/${id}`, request);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/albums/${id}`);
   }
 }

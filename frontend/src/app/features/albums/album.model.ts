@@ -49,6 +49,39 @@ export interface AlbumDetail extends AlbumSummary {
   updatedAt: string;
 }
 
+export interface AlbumArtistRequest {
+  artistId: number;
+  role: ArtistRole;
+  displayOrder: number;
+}
+
+export interface TrackArtistRequest {
+  artistId: number;
+  role: ArtistRole;
+  displayOrder: number;
+}
+
+export interface TrackRequest {
+  id?: number | null;
+  title: string;
+  trackNumber: number;
+  discNumber: number;
+  durationSeconds?: number | null;
+  isrc?: string | null;
+  artists: TrackArtistRequest[];
+}
+
+export interface AlbumRequest {
+  title: string;
+  releaseType: ReleaseType;
+  originalReleaseDate?: string | null;
+  description?: string | null;
+  coverImageUrl?: string | null;
+  artists: AlbumArtistRequest[];
+  genreIds: number[];
+  tracks: TrackRequest[];
+}
+
 export interface PageResponse<T> {
   content: T[];
   page: number;

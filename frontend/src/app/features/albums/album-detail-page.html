@@ -1,0 +1,90 @@
+<section class="mx-auto max-w-5xl px-6 py-10">
+  <div class="mb-8">
+    <a
+      routerLink="/albums"
+      class="text-sm text-slate-400 transition hover:text-slate-200"
+    >← Volver a álbumes</a>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando álbum...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (album(); as current) {
+  <div class="space-y-8">
+    <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">{{ current.releaseType }}</p>
+          <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">{{ current.title }}</h1>
+          <p class="mt-2 text-slate-300">{{ artistNames() }}</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            [routerLink]="['/albums', current.id, 'edit']"
+            class="rounded-md border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            Editar
+          </a>
+          <button
+            type="button"
+            (click)="deleteAlbum()"
+            [disabled]="deleting()"
+            class="rounded-md border border-red-900 px-4 py-2 text-sm font-medium text-red-300 transition hover:bg-red-950/40 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ deleting() ? 'Eliminando...' : 'Eliminar' }}
+          </button>
+        </div>
+      </div>
+
+      <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm text-slate-400">Fecha de lanzamiento</dt>
+          <dd class="mt-1 text-slate-100">{{ current.originalReleaseDate ?? '—' }}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-slate-400">Géneros</dt>
+          <dd class="mt-1 text-slate-100">{{ genreNames() }}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm text-slate-400">Descripción</dt>
+          <dd class="mt-1 whitespace-pre-line text-slate-100">{{ current.description || '—' }}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm text-slate-400">Portada</dt>
+          <dd class="mt-1 break-all text-slate-100">{{ current.coverImageUrl || '—' }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <h2 class="text-lg font-medium text-slate-100">Pistas</h2>
+      @if (current.tracks.length === 0) {
+      <p class="mt-4 text-slate-400">Este álbum no tiene pistas.</p>
+      } @else {
+      <div class="mt-4 overflow-hidden rounded-lg border border-slate-800">
+        <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400">
+            <tr>
+              <th class="px-4 py-3 font-medium">#</th>
+              <th class="px-4 py-3 font-medium">Título</th>
+              <th class="px-4 py-3 font-medium">Duración</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            @for (track of current.tracks; track track.id) {
+            <tr>
+              <td class="px-4 py-3 text-slate-400">{{ track.discNumber }}-{{ track.trackNumber }}</td>
+              <td class="px-4 py-3 text-slate-100">{{ track.title }}</td>
+              <td class="px-4 py-3 text-slate-300">{{ formatDuration(track.durationSeconds) }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</section>

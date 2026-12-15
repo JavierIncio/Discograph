@@ -1,9 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AlbumService } from './album.service';
 import { AlbumSummary } from './album.model';
 
 @Component({
   selector: 'app-albums-page',
+  imports: [RouterLink],
   templateUrl: './albums-page.html',
   styleUrl: './albums-page.css',
 })
