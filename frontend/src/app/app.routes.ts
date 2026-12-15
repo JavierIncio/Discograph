@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ArtistsPage } from './features/artists/artists-page';
 import { ArtistFormPage } from './features/artists/artist-form-page';
 import { ArtistDetailPage } from './features/artists/artist-detail-page';
+import { AlbumsPage } from './features/albums/albums-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'artists' },
@@ -9,5 +10,6 @@ export const routes: Routes = [
   { path: 'artists/new', component: ArtistFormPage },
   { path: 'artists/:id', component: ArtistDetailPage },
   { path: 'artists/:id/edit', component: ArtistFormPage },
+  { path: 'albums', component: AlbumsPage },
   { path: '**', redirectTo: 'artists' },
 ];

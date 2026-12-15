@@ -1,0 +1,54 @@
+<section class="mx-auto max-w-6xl px-6 py-10">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Catálogo</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">Álbumes</h1>
+    </div>
+
+    <label class="w-full sm:w-72">
+      <span class="sr-only">Buscar álbumes</span>
+      <input
+        #searchInput
+        type="search"
+        placeholder="Buscar por título o artista..."
+        class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500"
+        (input)="onSearch(searchInput.value)"
+      />
+    </label>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando álbumes...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (albums().length === 0) {
+  <p class="rounded-md border border-slate-800 bg-slate-900/60 px-4 py-6 text-slate-400">
+    No hay álbumes todavía.
+  </p>
+  } @else {
+  <div class="overflow-hidden rounded-lg border border-slate-800">
+    <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+      <thead class="bg-slate-900/80 text-slate-400">
+        <tr>
+          <th class="px-4 py-3 font-medium">Título</th>
+          <th class="px-4 py-3 font-medium">Artistas</th>
+          <th class="px-4 py-3 font-medium">Tipo</th>
+          <th class="px-4 py-3 font-medium">Año</th>
+          <th class="px-4 py-3 font-medium">Géneros</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800 bg-slate-950/40">
+        @for (album of albums(); track album.id) {
+        <tr class="hover:bg-slate-900/50">
+          <td class="px-4 py-3 text-slate-100">{{ album.title }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ artistNames(album) }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ album.releaseType }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ album.originalReleaseDate?.slice(0, 4) ?? '—' }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ genreNames(album) }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</section>
