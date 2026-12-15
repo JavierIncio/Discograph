@@ -640,12 +640,12 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 ### Fase 2 --- Artistas y álbumes
 
-- [ ] CRUD de artistas.
-- [ ] CRUD de álbumes.
-- [ ] Relación muchos a muchos entre artistas y álbumes.
+- [x] CRUD de artistas.
+- [x] CRUD de álbumes.
+- [x] Relación muchos a muchos entre artistas y álbumes.
 - [ ] Gestión de roles.
-- [ ] Listado, búsqueda y paginación.
-- [ ] Formularios y páginas de detalle.
+- [x] Listado, búsqueda y paginación.
+- [x] Formularios y páginas de detalle.
 
 **Entregable:** catálogo básico de artistas y álbumes.
 

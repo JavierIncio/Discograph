@@ -26,31 +26,31 @@ marcha y tests verdes.
 
 ## Snapshot
 
-- Repositorio: `D:\_REPOSITORIOS\Discograph`, rama `main`.
-- Producto: archivo musical personal (no streaming ni red social). Monolito
-  modular Spring Boot + Angular + PostgreSQL.
-- **Estado: Fase 2 en curso.** `artist` completo (backend + frontend). Siguiente:
-  backend `album`.
-- Último commit conocido: `6aaea44 feat(frontend): add artist list and form pages`.
+- **Repositorio:** `D:\_REPOSITORIOS\Discograph`, rama `main`.
+- **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
+- **Último commit:** 469725a feat(frontend): add album create form (incluye alta+detalle/edición/borrado de álbum).
   (Actualizar este hash al final de cada sesión.)
+- **Estado Fase 2:** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes.
+- **Pendiente de Fase 2:** gestión de roles en UI (multiartista/rol) y GET /api/artists/{id}/albums.
+- **Próximo paso (Fase 3):** empezar por **pistas/ediciones/sellos** o completar el hueco de roles/UI de álbum; recomendación: Fase 3.1 backend label + release (modelo/repositorio), luego API y UI, porque la tabla release ya existe en V1 y el detalle de álbum ya reserva sitio conceptual.
 - Árbol limpio. Los checkboxes del roadmap están en `README.md` §11 (no marcar
   hasta cerrar la feature completa).
 
 ## Stack y versiones verificadas
 
-| Pieza | Versión / nota |
-|---|---|
-| JDK | 25 instalado; compila con `--release 21` (`java.version=21`) |
-| Spring Boot | **4.2.0** (start.spring.io) |
-| Spring Web | starter `spring-boot-starter-webmvc` (nombre de Boot 4, no `-web`) |
-| Flyway | `spring-boot-starter-flyway` + `flyway-database-postgresql` |
-| OpenAPI | `springdoc-openapi-starter-webmvc-ui` **3.2.1** (línea para Boot 4) |
-| Testcontainers | **2.0.5**, paquete nuevo `org.testcontainers.postgresql.PostgreSQLContainer` |
-| Angular | 22.3.x, CLI 22.3.1 |
-| TypeScript / tests | TS 6.0.x, Vitest 5 + jsdom |
-| Tailwind | **v4**: `.postcssrc.json` con `@tailwindcss/postcss` + `@import "tailwindcss";` |
-| Node / npm | 24.21 / 11.19 |
-| Docker | Desktop 29, Compose v5 |
+| Pieza              | Versión / nota                                                                  |
+| ------------------ | ------------------------------------------------------------------------------- |
+| JDK                | 25 instalado; compila con `--release 21` (`java.version=21`)                    |
+| Spring Boot        | **4.2.0** (start.spring.io)                                                     |
+| Spring Web         | starter `spring-boot-starter-webmvc` (nombre de Boot 4, no `-web`)              |
+| Flyway             | `spring-boot-starter-flyway` + `flyway-database-postgresql`                     |
+| OpenAPI            | `springdoc-openapi-starter-webmvc-ui` **3.2.1** (línea para Boot 4)             |
+| Testcontainers     | **2.0.5**, paquete nuevo `org.testcontainers.postgresql.PostgreSQLContainer`    |
+| Angular            | 22.3.x, CLI 22.3.1                                                              |
+| TypeScript / tests | TS 6.0.x, Vitest 5 + jsdom                                                      |
+| Tailwind           | **v4**: `.postcssrc.json` con `@tailwindcss/postcss` + `@import "tailwindcss";` |
+| Node / npm         | 24.21 / 11.19                                                                   |
+| Docker             | Desktop 29, Compose v5                                                          |
 
 ### Gotchas de Spring Boot 4
 
@@ -212,12 +212,12 @@ MusicBrainz, estadísticas, importación/exportación.
 
 ## Documentos de referencia
 
-| Documento | Contenido |
-|---|---|
-| `README.md` | Visión, alcance, modelo conceptual, roadmap con checkboxes |
-| `docs/domain-model.md` | Decisiones, ERD Mermaid, reglas y evolución |
-| `docs/api-contract.md` | Endpoints, payloads, enums y límites |
-| `docs/development.md` | Instalación, arranque, tests y problemas comunes |
+| Documento              | Contenido                                                  |
+| ---------------------- | ---------------------------------------------------------- |
+| `README.md`            | Visión, alcance, modelo conceptual, roadmap con checkboxes |
+| `docs/domain-model.md` | Decisiones, ERD Mermaid, reglas y evolución                |
+| `docs/api-contract.md` | Endpoints, payloads, enums y límites                       |
+| `docs/development.md`  | Instalación, arranque, tests y problemas comunes           |
 
 ## Comandos habituales
 
@@ -259,5 +259,5 @@ Al final de cada sesión:
 1. Actualizar **Snapshot** (hash del último commit) y **Estado de fases**.
 2. Reescribir **Próximo paso acordado** con el paso inmediato y su criterio de
    verificación.
-3. Añadir solo *gotchas* nuevos que afecten a futuras sesiones; el resto va a
+3. Añadir solo _gotchas_ nuevos que afecten a futuras sesiones; el resto va a
    `docs/`.
