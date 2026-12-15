@@ -1,4 +1,11 @@
 package com.discograph.album.dto;
 
-public record AlbumArtistRequest() {
-}
+import com.discograph.artist.model.ArtistRole;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+public record AlbumArtistRequest(
+    @NotNull Long artistId,
+    ArtistRole role,
+    @Min(0) Integer displayOrder
+) {}

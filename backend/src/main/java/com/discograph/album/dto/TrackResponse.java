@@ -1,4 +1,13 @@
 package com.discograph.album.dto;
 
-public record TrackResponse() {
-}
+import java.util.List;
+
+public record TrackResponse(
+    Long id,
+    String title,
+    Integer trackNumber,
+    Integer discNumber,
+    Integer durationSeconds,
+    String isrc,
+    List<TrackArtistResponse> artists
+) {}
