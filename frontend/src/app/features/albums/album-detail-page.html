@@ -85,6 +85,200 @@
       </div>
       }
     </div>
+
+    <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-lg font-medium text-slate-100">Ediciones</h2>
+        @if (editingReleaseId() !== null) {
+        <button
+          type="button"
+          (click)="cancelReleaseEdit()"
+          class="text-sm text-slate-400 transition hover:text-slate-200"
+        >
+          Cancelar edición
+        </button>
+        }
+      </div>
+
+      @if (releasesError(); as releaseError) {
+      <p class="mt-4 rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ releaseError }}</p>
+      }
+
+      @if (releasesLoading()) {
+      <p class="mt-4 text-slate-400">Cargando ediciones...</p>
+      } @else if (releases().length === 0) {
+      <p class="mt-4 text-slate-400">Este álbum no tiene ediciones.</p>
+      } @else {
+      <div class="mt-4 overflow-hidden rounded-lg border border-slate-800">
+        <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400">
+            <tr>
+              <th class="px-4 py-3 font-medium">Fecha</th>
+              <th class="px-4 py-3 font-medium">Formato</th>
+              <th class="px-4 py-3 font-medium">Sello</th>
+              <th class="px-4 py-3 font-medium">País</th>
+              <th class="px-4 py-3 font-medium">Catálogo</th>
+              <th class="px-4 py-3 font-medium">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            @for (release of releases(); track release.id) {
+            <tr>
+              <td class="px-4 py-3 text-slate-300">{{ release.releaseDate ?? '—' }}</td>
+              <td class="px-4 py-3 text-slate-100">{{ release.format }}</td>
+              <td class="px-4 py-3 text-slate-300">{{ release.labelName ?? '—' }}</td>
+              <td class="px-4 py-3 text-slate-300">{{ release.countryCode ?? '—' }}</td>
+              <td class="px-4 py-3 text-slate-300">{{ release.catalogNumber ?? '—' }}</td>
+              <td class="px-4 py-3">
+                <div class="flex gap-3">
+                  <button
+                    type="button"
+                    (click)="startEditRelease(release)"
+                    class="text-slate-300 transition hover:text-white"
+                  >Editar</button>
+                  <button
+                    type="button"
+                    (click)="deleteRelease(release)"
+                    class="text-red-300 transition hover:text-red-200"
+                  >Eliminar</button>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+
+      <form
+        [formGroup]="releaseForm"
+        (ngSubmit)="saveRelease()"
+        class="mt-6 space-y-4 border-t border-slate-800 pt-6"
+      >
+        <h3 class="text-base font-medium text-slate-100">{{ editingReleaseId() === null ? 'Nueva edición' : 'Editar
+          edición' }}</h3>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Fecha</span>
+            <input
+              type="date"
+              formControlName="releaseDate"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Formato *</span>
+            <select
+              formControlName="format"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            >
+              @for (format of releaseFormats; track format) {
+              <option [value]="format">{{ format }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Sello</span>
+            <select
+              formControlName="labelId"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            >
+              <option value="">Sin sello</option>
+              @for (label of labels(); track label.id) {
+              <option [value]="label.id">{{ label.name }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">País (ISO-2)</span>
+            <input
+              type="text"
+              formControlName="countryCode"
+              maxlength="2"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+              placeholder="GB"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Nº catálogo</span>
+            <input
+              type="text"
+              formControlName="catalogNumber"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Código de barras</span>
+            <input
+              type="text"
+              formControlName="barcode"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">Nº de soportes *</span>
+            <input
+              type="number"
+              min="1"
+              formControlName="mediaCount"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-1 block text-sm text-slate-300">ID externo</span>
+            <input
+              type="text"
+              formControlName="externalReleaseId"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block sm:col-span-2">
+            <span class="mb-1 block text-sm text-slate-300">Descripción de edición</span>
+            <input
+              type="text"
+              formControlName="editionDescription"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            />
+          </label>
+
+          <label class="block sm:col-span-2">
+            <span class="mb-1 block text-sm text-slate-300">Notas</span>
+            <textarea
+              formControlName="notes"
+              rows="3"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100"
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="submit"
+            [disabled]="savingRelease()"
+            class="rounded-md bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ savingRelease() ? 'Guardando...' : (editingReleaseId() === null ? 'Añadir edición' : 'Guardar cambios')
+            }}
+          </button>
+          @if (editingReleaseId() !== null) {
+          <button
+            type="button"
+            (click)="cancelReleaseEdit()"
+            class="text-sm text-slate-400 transition hover:text-slate-200"
+          >Cancelar</button>
+          }
+        </div>
+      </form>
+    </div>
   </div>
   }
 </section>

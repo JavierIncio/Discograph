@@ -2,6 +2,7 @@ export type ReleaseType =
   'ALBUM' | 'EP' | 'SINGLE' | 'COMPILATION' | 'LIVE' | 'SOUNDTRACK' | 'OTHER';
 export type ArtistRole =
   'PRIMARY' | 'FEATURED' | 'COMPOSER' | 'CONDUCTOR' | 'ORCHESTRA' | 'REMIXER' | 'OTHER';
+export type ReleaseFormat = 'VINYL' | 'CD' | 'CASSETTE' | 'DIGITAL' | 'OTHER';
 
 export interface AlbumArtistResponse {
   artistId: number;
@@ -88,4 +89,33 @@ export interface PageResponse<T> {
   size: number;
   totalElements: number;
   totalPages: number;
+}
+
+export interface ReleaseResponse {
+  id: number;
+  albumId: number;
+  releaseDate: string | null;
+  countryCode: string | null;
+  format: ReleaseFormat;
+  editionDescription: string | null;
+  catalogNumber: string | null;
+  barcode: string | null;
+  labelId: number | null;
+  labelName: string | null;
+  mediaCount: number;
+  notes: string | null;
+  externalReleaseId: string | null;
+}
+
+export interface ReleaseRequest {
+  releaseDate?: string | null;
+  countryCode?: string | null;
+  format: ReleaseFormat;
+  editionDescription?: string | null;
+  catalogNumber?: string | null;
+  barcode?: string | null;
+  labelId?: number | null;
+  mediaCount: number;
+  notes?: string | null;
+  externalReleaseId?: string | null;
 }
