@@ -26,16 +26,16 @@ marcha y tests verdes.
 
 ## Snapshot
 
-- **Repositorio:** `D:\_REPOSITORIOS\Discograph`, rama `main`.
+- **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** 469725a feat(frontend): add album create form (incluye alta+detalle/edición/borrado de álbum).
+- **Último commit:** 6d568a3 feat(frontend): add release management to album detail.
   (Actualizar este hash al final de cada sesión.)
-- **Estado Fase 2:** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes.
+- **Estado Fase 2 (mayormente completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes.
+- **Estado Fase 3 (en curso, base hecha):** backend de label (CRUD + validación + tests) y elease (CRUD por álbum/release + validación + tests) implementado. Frontend: modelos/servicios de label/release y sección de ediciones en detalle de álbum (listar/crear/editar/eliminar, selector de sello). Tests backend: **44 verdes**.
 - **Pendiente de Fase 2:** gestión de roles en UI (multiartista/rol) y GET /api/artists/{id}/albums.
-- **Próximo paso (Fase 3):** empezar por **pistas/ediciones/sellos** o completar el hueco de roles/UI de álbum; recomendación: Fase 3.1 backend label + release (modelo/repositorio), luego API y UI, porque la tabla release ya existe en V1 y el detalle de álbum ya reserva sitio conceptual.
-- Árbol limpio. Los checkboxes del roadmap están en `README.md` §11 (no marcar
-  hasta cerrar la feature completa).
-
+- **Pendiente de Fase 3:** gestión de sellos en UI (pantalla/CRUD dedicado; ahora solo se consumen para selector), y decidir si se amplía catálogo de pistas (ya existe en álbum) o se cierra fase.
+- **Próximo paso:** 1) commitear esta actualización de memoria (docs: update roadmap and phase 3 progress). 2) Elegir siguiente bloque: UI CRUD de sellos (/labels) o cerrar pendientes de Fase 2 (GET /api/artists/{id}/albums + roles en formulario de álbum). Recomendación: UI CRUD de sellos para completar Fase 3 de forma visible.
+- Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
 ## Stack y versiones verificadas
 
 | Pieza              | Versión / nota                                                                  |

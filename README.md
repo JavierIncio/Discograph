@@ -651,11 +651,12 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 ### Fase 3 --- Pistas, ediciones y sellos
 
-- [ ] Añadir pistas y ordenarlas.
-- [ ] Registrar ediciones.
-- [ ] Asociar sellos.
-- [ ] Mostrar ediciones en el detalle del álbum.
-- [ ] Validar relaciones y datos.
+- [x] Añadir pistas y ordenarlas.
+- [x] Registrar ediciones.
+- [x] Asociar sellos.
+- [x] Mostrar ediciones en el detalle del álbum.
+- [x] Validar relaciones y datos.
+- [ ] Gestión de sellos en UI (listado/CRUD dedicado).
 
 **Entregable:** catálogo musical con información de lanzamientos.
 
