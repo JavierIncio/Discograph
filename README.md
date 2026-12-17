@@ -656,7 +656,7 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 - [x] Asociar sellos.
 - [x] Mostrar ediciones en el detalle del álbum.
 - [x] Validar relaciones y datos.
-- [ ] Gestión de sellos en UI (listado/CRUD dedicado).
+- [x] Gestión de sellos en UI (listado/CRUD dedicado).
 
 **Entregable:** catálogo musical con información de lanzamientos.
 
