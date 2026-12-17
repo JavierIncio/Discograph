@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ArtistRequest, ArtistResponse, ArtistSummary, PageResponse } from './artist.model';
+import { AlbumSummary } from '../albums/album.model';
 
 @Injectable({ providedIn: 'root' })
 export class ArtistService {
@@ -20,6 +21,19 @@ export class ArtistService {
 
   getById(id: number): Observable<ArtistResponse> {
     return this.http.get<ArtistResponse>(`/api/artists/${id}`);
+  }
+
+  listAlbums(
+    artistId: number,
+    params: { page?: number; size?: number; sort?: string } = {},
+  ): Observable<PageResponse<AlbumSummary>> {
+    let httpParams = new HttpParams();
+    if (params.page !== undefined) httpParams = httpParams.set('page', params.page);
+    if (params.size !== undefined) httpParams = httpParams.set('size', params.size);
+    if (params.sort) httpParams = httpParams.set('sort', params.sort);
+    return this.http.get<PageResponse<AlbumSummary>>(`/api/artists/${artistId}/albums`, {
+      params: httpParams,
+    });
   }
 
   create(request: ArtistRequest): Observable<ArtistResponse> {

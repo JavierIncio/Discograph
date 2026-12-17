@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArtistResponse } from './artist.model';
 import { ArtistService } from './artist.service';
 import { KeyValuePipe } from '@angular/common';
+import { AlbumSummary } from '../albums/album.model';
 
 @Component({
   selector: 'app-artist-detail-page',
@@ -20,6 +21,10 @@ export class ArtistDetailPage {
   protected readonly error = signal<string | null>(null);
   protected readonly deleting = signal(false);
 
+  protected readonly albums = signal<AlbumSummary[]>([]);
+  protected readonly albumsLoading = signal(false);
+  protected readonly albumsError = signal<string | null>(null);
+
   constructor() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isFinite(id)) {
@@ -32,6 +37,7 @@ export class ArtistDetailPage {
       next: (artist) => {
         this.artist.set(artist);
         this.loading.set(false);
+        this.loadAlbums(id);
       },
       error: () => {
         this.error.set('No se pudo cargar el artista.');
@@ -56,5 +62,22 @@ export class ArtistDetailPage {
         this.deleting.set(false);
       },
     });
+  }
+
+  private loadAlbums(artistId: number): void {
+    this.albumsLoading.set(true);
+    this.albumsError.set(null);
+    this.artistService
+      .listAlbums(artistId, { sort: 'originalReleaseDate,asc', size: 100 })
+      .subscribe({
+        next: (response) => {
+          this.albums.set(response.content);
+          this.albumsLoading.set(false);
+        },
+        error: () => {
+          this.albumsError.set('No se pudieron cargar los álbumes del artista.');
+          this.albumsLoading.set(false);
+        },
+      });
   }
 }
