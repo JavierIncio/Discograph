@@ -15,6 +15,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -37,7 +39,9 @@ class GenreControllerIntegrationTest {
 
     @BeforeEach
     void cleanDatabase() {
+        jdbcTemplate.update("DELETE FROM release");
         jdbcTemplate.update("DELETE FROM album_genre");
+        jdbcTemplate.update("DELETE FROM album");
         jdbcTemplate.update("DELETE FROM genre");
     }
 
@@ -118,5 +122,84 @@ class GenreControllerIntegrationTest {
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.status").value(400))
             .andExpect(jsonPath("$.errors[?(@.field=='name')]").exists());
+    }
+
+    @Test
+    void updateGenreReplacesResource() throws Exception {
+        Genre parent = genreRepository.save(new Genre("Rock"));
+        Genre genre = genreRepository.save(new Genre("Progressive Rock"));
+
+        mockMvc.perform(put("/api/genres/{id}", genre.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                                {
+                                  "name": "Canterbury Scene",
+                                  "description": "Escena de Canterbury.",
+                                  "parentGenreId": %d
+                                }
+                                """.formatted(parent.getId())))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.name").value("Canterbury Scene"))
+            .andExpect(jsonPath("$.description").value("Escena de Canterbury."))
+            .andExpect(jsonPath("$.parentGenreId").value(parent.getId()));
+    }
+
+    @Test
+    void updateGenreRejectsDuplicateNameIgnoringCase() throws Exception {
+        genreRepository.save(new Genre("Rock"));
+        Genre genre = genreRepository.save(new Genre("Pop"));
+
+        mockMvc.perform(put("/api/genres/{id}", genre.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                                { "name": " rock " }
+                                """))
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.status").value(409));
+    }
+
+    @Test
+    void updateGenreRejectsSelfAsParent() throws Exception {
+        Genre genre = genreRepository.save(new Genre("Rock"));
+
+        mockMvc.perform(put("/api/genres/{id}", genre.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                                {
+                                  "name": "Rock",
+                                  "parentGenreId": %d
+                                }
+                                """.formatted(genre.getId())))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detail").value("Genre cannot be its own parent"));
+    }
+
+    @Test
+    void deleteGenreReturns204() throws Exception {
+        Genre genre = genreRepository.save(new Genre("Rock"));
+
+        mockMvc.perform(delete("/api/genres/{id}", genre.getId()))
+            .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/genres/{id}", genre.getId()))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void deleteGenreReturns409WhenLinkedToAlbum() throws Exception {
+        Genre genre = genreRepository.save(new Genre("Rock"));
+        Long albumId = jdbcTemplate.queryForObject("""
+            INSERT INTO album (title, release_type)
+            VALUES ('The Dark Side of the Moon', 'ALBUM')
+            RETURNING id
+            """, Long.class);
+        jdbcTemplate.update("""
+            INSERT INTO album_genre (album_id, genre_id)
+            VALUES (?, ?)
+            """, albumId, genre.getId());
+
+        mockMvc.perform(delete("/api/genres/{id}", genre.getId()))
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.status").value(409));
     }
 }

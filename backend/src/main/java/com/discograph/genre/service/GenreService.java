@@ -22,7 +22,6 @@ import java.util.Set;
 
 @Service
 public class GenreService {
-
     private static final Set<String> SORTABLE_FIELDS = Set.of("name");
     private static final Sort DEFAULT_SORT = Sort.by(Sort.Order.asc("name"));
 
@@ -47,9 +46,8 @@ public class GenreService {
     @Transactional
     public GenreResponse create(GenreRequest request) {
         String name = request.name().trim();
-        if (repository.existsByNameIgnoreCase(name)) {
+        if (repository.existsByNameIgnoreCase(name))
             throw new ConflictException("Genre name already exists: " + name);
-        }
 
         Genre genre = new Genre(name);
         apply(genre, request);
@@ -58,6 +56,33 @@ public class GenreService {
             return toResponse(repository.saveAndFlush(genre));
         } catch (DataIntegrityViolationException ex) {
             throw new ConflictException("Genre name already exists: " + name);
+        }
+    }
+
+    @Transactional
+    public GenreResponse update(Long id, GenreRequest request) {
+        Genre genre = findEntity(id);
+        String name = request.name().trim();
+
+        if (repository.existsByNameIgnoreCaseAndIdNot(name, id))
+            throw new ConflictException("Genre name already exists: " + name);
+
+        try {
+            apply(genre, request);
+            return toResponse(repository.saveAndFlush(genre));
+        } catch (DataIntegrityViolationException ex) {
+            throw new ConflictException("Genre name already exists: " + name);
+        }
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Genre genre = findEntity(id);
+        try {
+            repository.delete(genre);
+            repository.flush();
+        } catch (DataIntegrityViolationException ex) {
+            throw new ConflictException("Genre " + id + " is referenced by albums");
         }
     }
 
@@ -75,19 +100,19 @@ public class GenreService {
             return;
         }
 
+        if (genre.getId() != null && genre.getId().equals(request.parentGenreId()))
+            throw new BadRequestException("Genre cannot be its own parent");
+
         Genre parent = repository.findById(request.parentGenreId())
             .orElseThrow(() -> new BadRequestException("Parent genre not found: " + request.parentGenreId()));
-        if (genre.getId() != null && genre.getId().equals(parent.getId())) {
-            throw new BadRequestException("Genre cannot be its own parent");
-        }
+
         genre.setParentGenre(parent);
     }
 
     private Specification<Genre> filter(String search) {
         return (root, query, cb) -> {
-            if (search == null || search.isBlank()) {
+            if (search == null || search.isBlank())
                 return cb.conjunction();
-            }
             String pattern = "%" + search.trim().toLowerCase(Locale.ROOT) + "%";
             return cb.like(cb.lower(root.get("name")), pattern);
         };
