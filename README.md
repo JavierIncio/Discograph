@@ -643,7 +643,7 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 - [x] CRUD de artistas.
 - [x] CRUD de álbumes.
 - [x] Relación muchos a muchos entre artistas y álbumes.
-- [ ] Gestión de roles.
+- [x] Gestión de roles.
 - [x] Listado, búsqueda y paginación.
 - [x] Formularios y páginas de detalle.
 

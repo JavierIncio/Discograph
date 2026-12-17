@@ -28,13 +28,12 @@ marcha y tests verdes.
 
 - **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** c07a072 feat(frontend): add label CRUD pages.
+- **Último commit:** 5da1c51 feat(frontend): support multiple album artists and roles.
   (Actualizar este hash al final de cada sesión.)
-- **Estado Fase 2 (mayormente completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes.
-- **Estado Fase 3 (base completa):** backend de label (CRUD + validación + tests) y elease (CRUD por álbum/release + validación + tests) implementado. Frontend: modelos/servicios de label/release, sección de ediciones en detalle de álbum (listar/crear/editar/eliminar, selector de sello) y CRUD de sellos en UI (/labels). Tests backend: **44 verdes**.
-- **Pendiente de Fase 2:** gestión de roles en UI (multiartista/rol) y GET /api/artists/{id}/albums.
-- **Pendiente de Fase 3:** ninguno bloqueante para MVP; posible mejora futura: ampliar gestión de pistas/UX (las pistas ya se editan dentro del álbum).
-- **Próximo paso:** 1) commitear esta actualización de memoria (docs: update roadmap and phase 3 progress). 2) Elegir siguiente bloque: cerrar pendientes de Fase 2 (GET /api/artists/{id}/albums y/o roles multiartista en formulario de álbum) o empezar Fase 4 (géneros/colecciones). Recomendación: GET /api/artists/{id}/albums (backend+UI en detalle de artista) por ser pequeño y cerrar Fase 2.
+- **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
+- **Estado Fase 3 (base completa):** backend de label (CRUD + validación + tests) y elease (CRUD por álbum/release + validación + tests). Frontend: modelos/servicios de label/release, ediciones en detalle de álbum (listar/crear/editar/eliminar, selector de sello) y CRUD de sellos en UI (/labels). Tests backend: **46 verdes**.
+- **Pendiente:** ninguno bloqueante en Fase 2/3. Mejoras opcionales: UX de pistas (reordenar/gestión más rica), paginación/selector más potente de sellos, y filtros de álbum por formato/sello/colección cuando exista colección.
+- **Próximo paso:** 1) commitear esta actualización de memoria (docs: close phase 2 progress). 2) Empezar Fase 4: géneros y colecciones. Recomendación: empezar por backend de géneros completo (PUT/DELETE ya previstos por contrato, validaciones de duplicado/parent/self) y luego colecciones (modelo + API + UI).
 - Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
 ## Stack y versiones verificadas
 
