@@ -28,12 +28,13 @@ marcha y tests verdes.
 
 - **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** 5da1c51 feat(frontend): support multiple album artists and roles.
+- **Último commit:** 8d457a9 feat(frontend): add genre CRUD pages.
   (Actualizar este hash al final de cada sesión.)
-- **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. API de géneros mínima (GET/POST) para soportar álbumes. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
-- **Estado Fase 3 (base completa):** backend de label (CRUD + validación + tests) y elease (CRUD por álbum/release + validación + tests). Frontend: modelos/servicios de label/release, ediciones en detalle de álbum (listar/crear/editar/eliminar, selector de sello) y CRUD de sellos en UI (/labels). Tests backend: **46 verdes**.
-- **Pendiente:** ninguno bloqueante en Fase 2/3. Mejoras opcionales: UX de pistas (reordenar/gestión más rica), paginación/selector más potente de sellos, y filtros de álbum por formato/sello/colección cuando exista colección.
-- **Próximo paso:** 1) commitear esta actualización de memoria (docs: close phase 2 progress). 2) Empezar Fase 4: géneros y colecciones. Recomendación: empezar por backend de géneros completo (PUT/DELETE ya previstos por contrato, validaciones de duplicado/parent/self) y luego colecciones (modelo + API + UI).
+- **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
+- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels). Tests backend tras Fase 4.1: **51 verdes**.
+- **Estado Fase 4 (en curso):** backend de géneros completo (GET/POST/PUT/DELETE, duplicado case-insensitive → 409, parentGenreId existente y no self, borrado → 409 si hay álbumes) + frontend CRUD de géneros (/genres). La clasificación de álbumes por género ya funciona en el formulario de álbum (selector plano).
+- **Pendiente de Fase 4:** crear colecciones; añadir/retirar/ordenar álbumes en colecciones; filtros combinados (faltan ormat, labelId, collectionId en listado de álbums).
+- **Próximo paso:** 1) commitear esta actualización (docs: track genre CRUD progress). 2) Backend de colecciones: modelo JPA Collection/CollectionAlbum, repositorio, DTOs, servicio y controlador (GET/POST /api/collections, GET/PUT/DELETE /api/collections/{id}, gestión de álbumes) + tests. Después frontend /collections.
 - Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
 ## Stack y versiones verificadas
 

@@ -662,8 +662,8 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 ### Fase 4 --- Géneros y colecciones
 
-- [ ] CRUD de géneros.
-- [ ] Clasificación de álbumes.
+- [x] CRUD de géneros.
+- [x] Clasificación de álbumes.
 - [ ] Crear colecciones.
 - [ ] Añadir, retirar y ordenar álbumes.
 - [ ] Filtros combinados.
