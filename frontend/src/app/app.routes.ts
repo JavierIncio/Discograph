@@ -5,6 +5,9 @@ import { ArtistDetailPage } from './features/artists/artist-detail-page';
 import { AlbumsPage } from './features/albums/albums-page';
 import { AlbumFormPage } from './features/albums/album-form-page';
 import { AlbumDetailPage } from './features/albums/album-detail-page';
+import { LabelsPage } from './features/labels/labels-page';
+import { LabelFormPage } from './features/labels/label-form-page';
+import { LabelDetailPage } from './features/labels/label-detail-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'artists' },
@@ -16,5 +19,9 @@ export const routes: Routes = [
   { path: 'albums/new', component: AlbumFormPage },
   { path: 'albums/:id', component: AlbumDetailPage },
   { path: 'albums/:id/edit', component: AlbumFormPage },
+  { path: 'labels', component: LabelsPage },
+  { path: 'labels/new', component: LabelFormPage },
+  { path: 'labels/:id', component: LabelDetailPage },
+  { path: 'labels/:id/edit', component: LabelFormPage },
   { path: '**', redirectTo: 'artists' },
 ];

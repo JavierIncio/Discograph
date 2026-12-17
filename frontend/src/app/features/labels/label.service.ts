@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { LabelResponse, PageResponse } from './label.model';
+import { LabelRequest, LabelResponse, PageResponse } from './label.model';
 
 @Injectable({ providedIn: 'root' })
 export class LabelService {
@@ -16,5 +16,21 @@ export class LabelService {
     if (params.size !== undefined) httpParams = httpParams.set('size', params.size);
     if (params.sort) httpParams = httpParams.set('sort', params.sort);
     return this.http.get<PageResponse<LabelResponse>>('/api/labels', { params: httpParams });
+  }
+
+  getById(id: number): Observable<LabelResponse> {
+    return this.http.get<LabelResponse>(`/api/labels/${id}`);
+  }
+
+  create(request: LabelRequest): Observable<LabelResponse> {
+    return this.http.post<LabelResponse>('/api/labels', request);
+  }
+
+  update(id: number, request: LabelRequest): Observable<LabelResponse> {
+    return this.http.put<LabelResponse>(`/api/labels/${id}`, request);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/labels/${id}`);
   }
 }

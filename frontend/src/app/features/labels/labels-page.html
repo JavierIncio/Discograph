@@ -1,0 +1,65 @@
+<section class="mx-auto max-w-5xl px-6 py-10">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Catálogo</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">Sellos</h1>
+    </div>
+
+    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+      <label class="w-full sm:w-72">
+        <span class="sr-only">Buscar sellos</span>
+        <input
+          #searchInput
+          type="search"
+          placeholder="Buscar por nombre..."
+          class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500"
+          (input)="onSearch(searchInput.value)"
+        />
+      </label>
+      <a
+        routerLink="/labels/new"
+        class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
+      >
+        Nuevo sello
+      </a>
+    </div>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando sellos...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (labels().length === 0) {
+  <p class="rounded-md border border-slate-800 bg-slate-900/60 px-4 py-6 text-slate-400">
+    No hay sellos todavía.
+  </p>
+  } @else {
+  <div class="overflow-hidden rounded-lg border border-slate-800">
+    <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+      <thead class="bg-slate-900/80 text-slate-400">
+        <tr>
+          <th class="px-4 py-3 font-medium">Nombre</th>
+          <th class="px-4 py-3 font-medium">País</th>
+          <th class="px-4 py-3 font-medium">Web</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800 bg-slate-950/40">
+        @for (label of labels(); track label.id) {
+        <tr class="hover:bg-slate-900/50">
+          <td class="px-4 py-3">
+            <a
+              [routerLink]="['/labels', label.id]"
+              class="text-slate-100 underline decoration-slate-700 underline-offset-4 hover:text-emerald-400"
+            >
+              {{ label.name }}
+            </a>
+          </td>
+          <td class="px-4 py-3 text-slate-300">{{ label.countryCode ?? '-' }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ label.website ?? '-' }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</section>
