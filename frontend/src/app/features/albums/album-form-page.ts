@@ -6,7 +6,7 @@ import { ArtistService } from '../artists/artist.service';
 import { ArtistSummary } from '../artists/artist.model';
 import { GenreService } from '../genres/genre.service';
 import { GenreResponse } from '../genres/genre.model';
-import { AlbumRequest, ReleaseType, TrackResponse } from './album.model';
+import { AlbumRequest, ArtistRole, ReleaseType, TrackResponse } from './album.model';
 import { AlbumService } from './album.service';
 
 @Component({
@@ -39,6 +39,15 @@ export class AlbumFormPage {
     'SOUNDTRACK',
     'OTHER',
   ];
+  protected readonly artistRoles: ArtistRole[] = [
+    'PRIMARY',
+    'FEATURED',
+    'COMPOSER',
+    'CONDUCTOR',
+    'ORCHESTRA',
+    'REMIXER',
+    'OTHER',
+  ];
   protected readonly selectedGenreIds = signal<Set<number>>(new Set());
 
   protected readonly form = this.fb.group({
@@ -47,7 +56,7 @@ export class AlbumFormPage {
     originalReleaseDate: this.fb.control<string | null>(null),
     description: this.fb.control<string | null>(null),
     coverImageUrl: this.fb.control<string | null>(null),
-    primaryArtistId: this.fb.control<number | null>(null, [Validators.required]),
+    artists: this.fb.array([this.createArtistGroup(null, 'PRIMARY')]),
     tracks: this.fb.array([this.createTrackGroup(1)]),
   });
 
@@ -63,16 +72,23 @@ export class AlbumFormPage {
         this.genres.set(genres.content);
 
         if (album) {
-          const primary = album.artists.find((a) => a.role === 'PRIMARY') ?? album.artists[0];
           this.form.patchValue({
             title: album.title,
             releaseType: album.releaseType,
             originalReleaseDate: album.originalReleaseDate,
             description: album.description,
             coverImageUrl: album.coverImageUrl,
-            primaryArtistId: primary?.artistId ?? null,
           });
           this.selectedGenreIds.set(new Set(album.genres.map((g) => g.id)));
+
+          this.artistsArray.clear();
+          for (const artist of album.artists) {
+            this.artistsArray.push(this.createArtistGroup(artist.artistId, artist.role));
+          }
+          if (this.artistsArray.length === 0) {
+            this.artistsArray.push(this.createArtistGroup(null, 'PRIMARY'));
+          }
+
           this.originalTracks.set(album.tracks);
           this.tracks.clear();
           for (const track of album.tracks) {
@@ -114,8 +130,21 @@ export class AlbumFormPage {
     return this.form.controls.tracks;
   }
 
+  protected get artistsArray(): FormArray {
+    return this.form.controls.artists;
+  }
+
   protected isEdit(): boolean {
     return this.albumId() !== null;
+  }
+
+  protected addArtist(): void {
+    this.artistsArray.push(this.createArtistGroup(null, 'PRIMARY'));
+  }
+
+  protected removeArtist(index: number): void {
+    if (this.artistsArray.length === 1) return;
+    this.artistsArray.removeAt(index);
   }
 
   protected addTrack(): void {
@@ -145,10 +174,26 @@ export class AlbumFormPage {
     }
 
     const value = this.form.getRawValue();
-    const artistId = Number(value.primaryArtistId);
-    if (!Number.isFinite(artistId)) {
-      this.form.controls.primaryArtistId.setErrors({ required: true });
-      return;
+    const artists = this.artistsArray.controls.map((control, index) => {
+      const artist = control.getRawValue() as { artistId: number | null; role: ArtistRole };
+      return {
+        artistId: Number(artist.artistId),
+        role: artist.role,
+        displayOrder: index,
+      };
+    });
+
+    const seen = new Set<string>();
+    for (const artist of artists) {
+      if (!Number.isFinite(artist.artistId)) {
+        this.submitError.set('Selecciona un artista válido en cada fila.');
+        return;
+      }
+      const key = `${artist.artistId}:${artist.role}`;
+      if (!seen.add(key)) {
+        this.submitError.set('No repitas el mismo artista con el mismo rol.');
+        return;
+      }
     }
 
     const request: AlbumRequest = {
@@ -157,7 +202,7 @@ export class AlbumFormPage {
       originalReleaseDate: this.emptyToNull(value.originalReleaseDate),
       description: this.emptyToNull(value.description),
       coverImageUrl: this.emptyToNull(value.coverImageUrl),
-      artists: [{ artistId, role: 'PRIMARY', displayOrder: 0 }],
+      artists,
       genreIds: Array.from(this.selectedGenreIds()),
       tracks: this.tracks.controls.map((control, index) => {
         const track = control.getRawValue() as {
@@ -203,6 +248,13 @@ export class AlbumFormPage {
     if (raw === null) return null;
     const id = Number(raw);
     return Number.isFinite(id) ? id : null;
+  }
+
+  private createArtistGroup(artistId: number | null, role: ArtistRole) {
+    return this.fb.group({
+      artistId: this.fb.control<number | null>(artistId, [Validators.required]),
+      role: this.fb.nonNullable.control<ArtistRole>(role, [Validators.required]),
+    });
   }
 
   private createTrackGroup(trackNumber: number) {

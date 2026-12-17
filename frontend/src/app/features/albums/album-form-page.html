@@ -39,26 +39,6 @@
       <div class="grid gap-6 sm:grid-cols-2">
         <div>
           <label
-            for="primaryArtistId"
-            class="mb-1 block text-sm font-medium text-slate-200"
-          >Artista principal *</label>
-          <select
-            id="primaryArtistId"
-            formControlName="primaryArtistId"
-            class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
-          >
-            <option [ngValue]="null">Selecciona un artista</option>
-            @for (artist of artists(); track artist.id) {
-            <option [ngValue]="artist.id">{{ artist.name }}</option>
-            }
-          </select>
-          @if (form.controls.primaryArtistId.touched && form.controls.primaryArtistId.hasError('required')) {
-          <p class="mt-1 text-sm text-red-400">Selecciona un artista.</p>
-          }
-        </div>
-
-        <div>
-          <label
             for="releaseType"
             class="mb-1 block text-sm font-medium text-slate-200"
           >Tipo</label>
@@ -72,9 +52,7 @@
             }
           </select>
         </div>
-      </div>
 
-      <div class="grid gap-6 sm:grid-cols-2">
         <div>
           <label
             for="originalReleaseDate"
@@ -87,18 +65,19 @@
             class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
           />
         </div>
-        <div>
-          <label
-            for="coverImageUrl"
-            class="mb-1 block text-sm font-medium text-slate-200"
-          >URL de portada</label>
-          <input
-            id="coverImageUrl"
-            type="url"
-            formControlName="coverImageUrl"
-            class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
-          />
-        </div>
+      </div>
+
+      <div>
+        <label
+          for="coverImageUrl"
+          class="mb-1 block text-sm font-medium text-slate-200"
+        >URL de portada</label>
+        <input
+          id="coverImageUrl"
+          type="url"
+          formControlName="coverImageUrl"
+          class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+        />
       </div>
 
       <div>
@@ -131,6 +110,67 @@
             {{ genre.name }}
           </label>
           }
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="space-y-4 rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-medium text-slate-100">Artistas</h2>
+        <button
+          type="button"
+          (click)="addArtist()"
+          class="rounded-md border border-slate-700 px-3 py-2 text-sm text-slate-200 transition hover:border-slate-500"
+        >
+          Añadir artista
+        </button>
+      </div>
+
+      <div
+        formArrayName="artists"
+        class="space-y-3"
+      >
+        @for (artistGroup of artistsArray.controls; track $index; let i = $index) {
+        <div
+          [formGroupName]="i"
+          class="grid gap-3 rounded-md border border-slate-800 p-4 sm:grid-cols-[1fr_14rem_auto]"
+        >
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Artista *</label>
+            <select
+              formControlName="artistId"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+            >
+              <option [ngValue]="null">Selecciona un artista</option>
+              @for (artist of artists(); track artist.id) {
+              <option [ngValue]="artist.id">{{ artist.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Rol *</label>
+            <select
+              formControlName="role"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+            >
+              @for (role of artistRoles; track role) {
+              <option [value]="role">{{ role }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <button
+              type="button"
+              (click)="removeArtist(i)"
+              [disabled]="artistsArray.length === 1"
+              class="rounded-md border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:border-red-800 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Quitar
+            </button>
+          </div>
         </div>
         }
       </div>
