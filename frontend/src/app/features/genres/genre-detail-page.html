@@ -1,0 +1,51 @@
+<section class="mx-auto max-w-3xl px-6 py-10">
+  <div class="mb-8">
+    <a
+      routerLink="/genres"
+      class="text-sm text-slate-400 transition hover:text-slate-200"
+    >← Volver a géneros</a>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando género...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (genre(); as current) {
+  <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Género</p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">{{ current.name }}</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          [routerLink]="['/genres', current.id, 'edit']"
+          class="rounded-md border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+        >
+          Editar
+        </a>
+        <button
+          type="button"
+          (click)="deleteGenre()"
+          [disabled]="deleting()"
+          class="rounded-md border border-red-900 px-4 py-2 text-sm font-medium text-red-300 transition hover:bg-red-950/40 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {{ deleting() ? 'Eliminando...' : 'Eliminar' }}
+        </button>
+      </div>
+    </div>
+
+    <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-slate-400">Género padre</dt>
+        <dd class="mt-1 text-slate-100">{{ parentName() }}</dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-slate-400">Descripción</dt>
+        <dd class="mt-1 whitespace-pre-line text-slate-100">{{ current.description || '—' }}</dd>
+      </div>
+    </dl>
+  </div>
+  }
+</section>
