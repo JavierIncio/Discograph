@@ -1,5 +1,7 @@
 package com.discograph.artist.controller;
 
+import com.discograph.album.dto.AlbumSummary;
+import com.discograph.album.service.AlbumService;
 import com.discograph.artist.dto.ArtistRequest;
 import com.discograph.artist.dto.ArtistResponse;
 import com.discograph.artist.dto.ArtistSummary;
@@ -28,10 +30,12 @@ import java.net.URI;
 @RequestMapping("/api/artists")
 public class ArtistController {
 
-    private final ArtistService service;
+    private final ArtistService artistService;
+    private final AlbumService albumService;
 
-    public ArtistController(ArtistService service) {
-        this.service = service;
+    public ArtistController(ArtistService artistService, AlbumService albumService) {
+        this.artistService = artistService;
+        this.albumService = albumService;
     }
 
     @GetMapping
@@ -39,28 +43,33 @@ public class ArtistController {
         @RequestParam(required = false) String search,
         @RequestParam(required = false) ArtistType artistType,
         Pageable pageable) {
-        return service.findAll(search, artistType, pageable);
+        return artistService.findAll(search, artistType, pageable);
     }
 
     @GetMapping("/{id}")
     public ArtistResponse findById(@PathVariable Long id) {
-        return service.findById(id);
+        return artistService.findById(id);
+    }
+
+    @GetMapping("/{id}/albums")
+    public PageResponse<AlbumSummary> findAlbums(@PathVariable Long id, Pageable pageable) {
+        return albumService.findByArtistId(id, pageable);
     }
 
     @PostMapping
     public ResponseEntity<ArtistResponse> create(@Valid @RequestBody ArtistRequest request) {
-        ArtistResponse created = service.create(request);
+        ArtistResponse created = artistService.create(request);
         return ResponseEntity.created(URI.create("/api/artists/" + created.id())).body(created);
     }
 
     @PutMapping("/{id}")
     public ArtistResponse update(@PathVariable Long id, @Valid @RequestBody ArtistRequest request) {
-        return service.update(id, request);
+        return artistService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
-        service.delete(id);
+        artistService.delete(id);
     }
 }

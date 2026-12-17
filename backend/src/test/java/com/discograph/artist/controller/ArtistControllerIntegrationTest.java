@@ -14,6 +14,8 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
+
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -85,9 +87,9 @@ public class ArtistControllerIntegrationTest {
 
     @Test
     void listArtistsSupportsSearchArtistTypeAndSort() throws Exception {
-        repository.save(artist("Pink Floyd", "Pink Floyd", ArtistType.GROUP));
-        repository.save(artist("King Crimson", "King Crimson", ArtistType.GROUP));
-        repository.save(artist("Vangelis", "Vangelis", ArtistType.PERSON));
+        saveArtist("Pink Floyd", "Pink Floyd", ArtistType.GROUP);
+        saveArtist("King Crimson", "King Crimson", ArtistType.GROUP);
+        saveArtist("Vangelis", "Vangelis", ArtistType.PERSON);
 
         mockMvc.perform(get("/api/artists")
                 .param("search", "pink")
@@ -129,9 +131,9 @@ public class ArtistControllerIntegrationTest {
 
     @Test
     void updateArtistReplacesResource() throws Exception {
-        Artist saved = repository.save(artist("Pink Floyd", "Pink Floyd", ArtistType.GROUP));
+        Artist artist = saveArtist("Pink Floyd", "Pink Floyd", ArtistType.GROUP);
 
-        mockMvc.perform(put("/api/artists/{id}", saved.getId())
+        mockMvc.perform(put("/api/artists/{id}", artist.getId())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                                 {
@@ -144,7 +146,7 @@ public class ArtistControllerIntegrationTest {
                                 }
                                 """))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.id").value(saved.getId()))
+            .andExpect(jsonPath("$.id").value(artist.getId()))
             .andExpect(jsonPath("$.sortName").value("Floyd, Pink"))
             .andExpect(jsonPath("$.endDate").value("2014-01-01"))
             .andExpect(jsonPath("$.biography").doesNotExist());
@@ -152,35 +154,74 @@ public class ArtistControllerIntegrationTest {
 
     @Test
     void deleteArtistReturns204() throws Exception {
-        Artist saved = repository.save(artist("Pink Floyd", "Pink Floyd", ArtistType.GROUP));
+        Artist artist = saveArtist("Pink Floyd", "Pink Floyd", ArtistType.GROUP);
 
-        mockMvc.perform(delete("/api/artists/{id}", saved.getId()))
+        mockMvc.perform(delete("/api/artists/{id}", artist.getId()))
             .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/api/artists/{id}", saved.getId()))
+        mockMvc.perform(get("/api/artists/{id}", artist.getId()))
             .andExpect(status().isNotFound());
     }
 
     @Test
     void deleteArtistReturns409WhenReferencedByAlbum() throws Exception {
-        Artist saved = repository.save(artist("Pink Floyd", "Pink Floyd", ArtistType.GROUP));
-        Long albumId = jdbcTemplate.queryForObject(
-            "INSERT INTO album (title, release_type) VALUES ('The Dark Side of the Moon', 'ALBUM') RETURNING id",
-            Long.class);
-        jdbcTemplate.update(
-            "INSERT INTO album_artist (album_id, artist_id, role, display_order) VALUES (?, ?, 'PRIMARY', 0)",
-            albumId, saved.getId());
+        Artist artist = saveArtist("Pink Floyd", "Pink Floyd", ArtistType.GROUP);
 
-        mockMvc.perform(delete("/api/artists/{id}", saved.getId()))
+        insertAlbumForArtist(artist, "The Dark Side of the Moon", LocalDate.of(1973, 3, 1));
+
+        mockMvc.perform(delete("/api/artists/{id}", artist.getId()))
             .andExpect(status().isConflict())
             .andExpect(jsonPath("$.status").value(409))
             .andExpect(jsonPath("$.title").value("Conflict"));
     }
 
-    private static Artist artist(String name, String sortName, ArtistType type) {
+    @Test
+    void listArtistAlbumsReturnsDiscographyOrderedByOriginalReleaseDate() throws Exception {
+        Artist artist = saveArtist("Pink Floyd", "Pink Floyd", ArtistType.GROUP);
+
+        insertAlbumForArtist(artist, "Wish You Were Here", LocalDate.of(1975, 9, 12));
+        insertAlbumForArtist(artist, "The Dark Side of the Moon", LocalDate.of(1973, 3, 1));
+
+        mockMvc.perform(get("/api/artists/{id}/albums", artist.getId()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.content", hasSize(2)))
+            .andExpect(jsonPath("$.content[0].title").value("The Dark Side of the Moon"))
+            .andExpect(jsonPath("$.content[1].title").value("Wish You Were Here"))
+            .andExpect(jsonPath("$.totalElements").value(2));
+    }
+
+    @Test
+    void listArtistAlbumsReturns404WhenArtistMissing() throws Exception {
+        mockMvc.perform(get("/api/artists/99999/albums"))
+            .andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.status").value(404))
+            .andExpect(jsonPath("$.title").value("Not found"));
+    }
+
+    private Artist saveArtist(String name, String sortName, ArtistType type) {
         Artist artist = new Artist(name);
         artist.setSortName(sortName);
         artist.setArtistType(type);
-        return artist;
+        return repository.save(artist);
+    }
+
+    private Long insertAlbum(String title, LocalDate releaseDate) {
+        return jdbcTemplate.queryForObject("""
+        INSERT INTO album (title, release_type, original_release_date)
+        VALUES (?, 'ALBUM', ?)
+        RETURNING id
+        """, Long.class, title, releaseDate);
+    }
+
+    private void linkArtistToAlbum(Long albumId, Long artistId) {
+        jdbcTemplate.update("""
+        INSERT INTO album_artist (album_id, artist_id, role, display_order)
+        VALUES (?, ?, 'PRIMARY', 0)
+        """, albumId, artistId);
+    }
+
+    private void insertAlbumForArtist(Artist artist, String title, LocalDate releaseDate) {
+        Long albumId = insertAlbum(title, releaseDate);
+        linkArtistToAlbum(albumId, artist.getId());
     }
 }

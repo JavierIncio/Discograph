@@ -74,6 +74,16 @@ public class AlbumService {
     }
 
     @Transactional(readOnly = true)
+    public PageResponse<AlbumSummary> findByArtistId(Long artistId, Pageable pageable) {
+        artistRepository.findById(artistId)
+            .orElseThrow(() -> new ResourceNotFoundException("Artist not found: " + artistId));
+        Pageable validated = PageRequests.of(pageable, SORTABLE_FIELDS,
+            Sort.by(Sort.Order.asc("originalReleaseDate")));
+        Page<Album> result = albumRepository.findAll(filter(null, artistId, null, null, null, null), validated);
+        return PageResponse.from(result, this::toSummary);
+    }
+
+    @Transactional(readOnly = true)
     public AlbumDetail findById(Long id) {
         return toDetail(findEntity(id));
     }
