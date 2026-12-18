@@ -28,13 +28,13 @@ marcha y tests verdes.
 
 - **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** 8d457a9 feat(frontend): add genre CRUD pages.
+- **Último commit:** d261102 feat(frontend): add collection management pages.
   (Actualizar este hash al final de cada sesión.)
 - **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
-- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels). Tests backend tras Fase 4.1: **51 verdes**.
-- **Estado Fase 4 (en curso):** backend de géneros completo (GET/POST/PUT/DELETE, duplicado case-insensitive → 409, parentGenreId existente y no self, borrado → 409 si hay álbumes) + frontend CRUD de géneros (/genres). La clasificación de álbumes por género ya funciona en el formulario de álbum (selector plano).
-- **Pendiente de Fase 4:** crear colecciones; añadir/retirar/ordenar álbumes en colecciones; filtros combinados (faltan ormat, labelId, collectionId en listado de álbums).
-- **Próximo paso:** 1) commitear esta actualización (docs: track genre CRUD progress). 2) Backend de colecciones: modelo JPA Collection/CollectionAlbum, repositorio, DTOs, servicio y controlador (GET/POST /api/collections, GET/PUT/DELETE /api/collections/{id}, gestión de álbumes) + tests. Después frontend /collections.
+- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels). Tests backend tras Fase 4.1: **58 verdes**.
+- **Estado Fase 4 (en curso):** géneros completos (API + UI /genres) y clasificación de álbumes por género. Colecciones completas: backend CRUD + gestión de álbumes (añadir/quitar/reordenar) + frontend /collections.
+- **Pendiente de Fase 4:** filtros combinados en listado de álbumes (ormat, labelId, collectionId).
+- **Próximo paso:** 1) commitear esta actualización (docs: track collection progress). 2) Implementar filtros combinados de álbumes: ampliar GET /api/albums con ormat, labelId, collectionId (servicio/repositorio + tests) y luego añadir controles de filtro en lbums-page.
 - Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
 ## Stack y versiones verificadas
 

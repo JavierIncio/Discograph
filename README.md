@@ -664,8 +664,8 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 - [x] CRUD de géneros.
 - [x] Clasificación de álbumes.
-- [ ] Crear colecciones.
-- [ ] Añadir, retirar y ordenar álbumes.
+- [x] Crear colecciones.
+- [x] Añadir, retirar y ordenar álbumes.
 - [ ] Filtros combinados.
 
 **Entregable:** biblioteca personal organizada.
