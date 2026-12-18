@@ -1,5 +1,7 @@
 # Discograph --- Archivo personal de música
 
+![Catálogo de álbumes de Discograph](docs/screenshots/03-albumes-filtros.png)
+
 ## 1. Visión del proyecto
 
 **Discograph** es una aplicación web para catalogar, organizar y explorar una colección musical personal. Permite registrar artistas, álbumes, ediciones, pistas y sellos discográficos, además de clasificar la colección y descubrir relaciones entre sus elementos.
@@ -775,3 +777,65 @@ Dejaría la autenticación, MusicBrainz, el inventario físico avanzado y las es
 Instrucciones de instalación, arranque, pruebas y convenciones en
 [`docs/development.md`](docs/development.md). El despliegue con Docker Compose
 de producción está en [`docs/deployment.md`](docs/deployment.md).
+
+---
+
+## 16. Portfolio
+
+### Descripción corta
+
+> Discograph es un archivo musical personal para catalogar obras, ediciones,
+> pistas y créditos. Está construido como un monolito modular con Spring Boot 4
+> y Angular 22 sobre PostgreSQL. El modelo distingue entre álbum (obra) y
+> `release` (edición concreta), admite varios artistas por álbum y pista con
+> roles, y permite organizar géneros jerárquicos y colecciones ordenables.
+> La API ofrece escrituras transaccionales del agregado de álbum, paginación,
+> búsqueda y filtros combinados, con errores RFC 7807. La interfaz incluye
+> formularios reactivos, estados de carga y error, y diseño responsive con
+> menú móvil. El esquema se versiona con Flyway y el stack se despliega con
+> Docker Compose.
+
+**Stack:** Java 21 · Spring Boot 4.2 · Angular 22 · TypeScript 6 · PostgreSQL 17 · Flyway · Docker Compose · Vitest + Testcontainers.
+
+### Qué demuestra
+
+- Modelado relacional: relaciones N:M con roles, jerarquías y restricciones de unicidad.
+- API REST con paginación, validación, lista blanca de ordenación y errores RFC 7807.
+- Frontend standalone con signals, Reactive Forms y rutas lazy.
+- Pruebas backend (59 tests con Testcontainers) y frontend (Vitest + build).
+- Builds multi-stage en Docker y proxy inverso con nginx (SPA + `/api`).
+- Seed reproducible y documentación de desarrollo y despliegue.
+
+### Capturas
+
+**Listado de artistas**
+
+![Listado de artistas](docs/screenshots/01-artistas.png)
+
+**Detalle de artista y discografía**
+
+![Detalle de artista](docs/screenshots/02-artista-detalle.png)
+
+**Álbumes con filtros combinados**
+
+![Álbumes con filtros](docs/screenshots/03-albumes-filtros.png)
+
+**Detalle de álbum: pistas, géneros y ediciones**
+
+![Detalle de álbum](docs/screenshots/04-album-detalle.png)
+
+**Géneros jerárquicos**
+
+![Géneros](docs/screenshots/05-generos.png)
+
+**Colección con álbumes ordenables**
+
+![Colección](docs/screenshots/06-coleccion.png)
+
+**Vista móvil**
+
+![Vista móvil](docs/screenshots/07-movil.png)
+
+Para levantar el stack y reproducir las capturas, ver
+[`docs/deployment.md`](docs/deployment.md) y
+[`docs/development.md`](docs/development.md).
