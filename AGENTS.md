@@ -28,14 +28,13 @@ marcha y tests verdes.
 
 - **Repositorio:** D:\_REPOSITORIOS\Discograph, rama `main`.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** 0840980 feat(frontend): add mobile menu and responsive tables.
+- **Último commit:** 77377f5 docs: add portfolio description and screenshots.
   (Actualizar este hash al final de cada sesión.)
-- **Estado Fase 2/3/4:** completas. Artistas/álbumes con CRUD, discografía y roles; label/release con CRUD y UI; géneros y colecciones completos (API + UI); filtros combinados de álbumes (ormat, labelId, collectionId). Tests backend: **59 verdes**.
-- **Estado Fase 5 (en curso):** UX/validación (helper piErrorMessage, acciones de colección protegidas), responsive (tablas scrollables, menú móvil) y seed manual cargado en BD (2 artistas, 2 álbumes, 5 pistas, 2 ediciones, 3 géneros, 1 sello, 1 colección). Recorrido E2E manual verificado OK.
-- **Pendiente de Fase 5:** documentar instalación/uso final, Docker Compose de producción (o despliegue) y portfolio (capturas + descripción).
-- **Próximo paso:** 1) commitear esta actualización (docs: track phase 5 progress). 2) Mejorar docs/development.md con arranque seed/verificación y crear docker-compose.prod.yml (o documentar despliegue), según prioridad del usuario.
-- Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
-
+- **Estado Fases 2-4:** completas. Artistas/álbumes con CRUD, discografía y roles; label/release con CRUD y UI; géneros y colecciones completos (API + UI); filtros combinados de álbumes (`format`, `labelId`, `collectionId`). Tests backend: **59 verdes**.
+- **Estado Fase 5:** completa. UX/validación (helper `apiErrorMessage`, acciones de colección protegidas), responsive (tablas scrollables, menú móvil), seed reproducible (`docs/seed-dev-data.sql`), guía de instalación (`docs/development.md`), despliegue (`docker-compose.prod.yml` + Dockerfiles + nginx) y portfolio (7 capturas + §16 en README). Recorrido E2E manual y verificación de producción OK.
+- **Pendiente de Fase 5:** ninguno.
+- **Próximo paso:** commitear esta actualización (`docs: close phase 5`); el MVP queda presentable. Fuera de alcance: autenticación, `OwnedRelease`, MusicBrainz, estadísticas, importación/exportación.
+- Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en `README.md` §11.
 ## Stack y versiones verificadas
 
 | Pieza              | Versión / nota                                                                  |
@@ -178,37 +177,16 @@ Fuente de verdad: `docs/api-contract.md`.
 
 ## Estado de fases
 
-- **Fase 0 — diseño: completa**, salvo `[ ] Diseñar wireframes` (pendiente;
-  puede hacerse junto a la UI de Fase 2).
-- **Fase 1 — base técnica: completa**:
-  - Spring Boot 4 + Flyway aplicando `V1`; health `UP`.
-  - Springdoc 3.2.1: `/v3/api-docs` y `/swagger-ui.html`.
-  - Angular 22 + Tailwind 4 + proxy; `/api/ping` visible desde el navegador.
-  - Tests: backend `2` (Testcontainers + MockMvc), frontend `2` (Vitest).
-  - `docs/development.md` con arranque, BD, tests y troubleshooting.
-- **Fase 2 — artistas y álbumes: en curso.**
-  - `artist` completo: backend (CRUD, búsqueda, paginación, `sort` whitelist,
-    RFC 7807) + frontend (listado, alta, detalle, edición, borrado). Tests
-    backend 18. `GET /api/artists/{id}/albums` queda pendiente (requiere
-    `album`).
-  - Siguiente: backend `album` (agregado con `AlbumArtist`, `AlbumGenre`,
-    `Track` + `TrackArtist`).
-  - Luego: frontend `album`.
-- Fases 3–6 sin empezar.
+- **Fase 0 — diseño: completa.** Los wireframes se resolvieron con las pantallas implementadas.
+- **Fase 1 — base técnica: completa**: Spring Boot 4 + Flyway `V1`, health `UP`, Springdoc 3.2.1, Angular 22 + Tailwind 4 + proxy; tests backend 2 y frontend 2.
+- **Fase 2 — artistas y álbumes: completa**: CRUD de artistas y álbumes, discografía por artista, créditos multiartista con roles, aggregate write transaccional, paginación y filtros.
+- **Fase 3 — sellos y ediciones: completa**: CRUD de sellos y releases, validación y UI de ediciones en el detalle de álbum.
+- **Fase 4 — géneros y colecciones: completa**: jerarquía de géneros, colecciones con añadir/quitar/reordenar y filtros combinados de álbumes (`format`, `labelId`, `collectionId`).
+- **Fase 5 — calidad y publicación: completa**: 59 tests backend, build/tests frontend, UX de errores, responsive + menú móvil, seed reproducible, documentación, Docker Compose de producción y portfolio con capturas.
 
-## Próximo paso acordado (Fase 2)
+## Próximo paso acordado
 
-1. **Backend `album` — paso 3.1 (persistencia mínima)**:
-   crear modelo JPA `Album` + `AlbumArtist` (+ `AlbumArtistId`), y
-   `AlbumRepository`; test de integración que persista un álbum con un artista
-   `PRIMARY` y verifique el roundtrip (y `ddl-auto: validate`).
-   Criterio: `.\mvnw.cmd test` verde. Tras esto ampliar a `Track`/`AlbumGenre`
-   y luego DTOs/servicio/controlador según `docs/api-contract.md`.
-2. **Frontend `album`**: biblioteca con filtros, formulario por secciones y
-   detalle.
-
-Fuera del alcance hasta después del MVP: autenticación, `OwnedRelease`,
-MusicBrainz, estadísticas, importación/exportación.
+Ninguno dentro del MVP. Mejoras opcionales posteriores: MusicBrainz, estadísticas, importación/exportación, autenticación e inventario físico avanzado.
 
 ## Documentos de referencia
 

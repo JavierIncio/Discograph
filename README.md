@@ -625,7 +625,6 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 - [x] Cerrar el alcance del MVP.
 - [x] Diseñar el modelo entidad-relación.
 - [x] Definir campos obligatorios y opcionales.
-- [ ] Diseñar wireframes.
 - [x] Especificar los primeros contratos API.
 
 **Entregable:** especificación funcional, modelo de datos y diseño inicial.
@@ -677,15 +676,13 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 - [x] Completar pruebas unitarias y de integración.
 - [x] Mejorar accesibilidad y responsive design.
 - [x] Añadir datos de demostración.
-- [ ] Documentar instalación y uso.
-- [ ] Preparar Docker Compose de producción o despliegue.
-- [ ] Publicar capturas y descripción del proyecto en el portfolio.
+- [x] Documentar instalación y uso.
+- [x] Preparar Docker Compose de producción o despliegue.
+- [x] Publicar capturas y descripción del proyecto en el portfolio.
 
 **Entregable:** MVP terminado y presentable.
 
 ### Fase 6 --- Mejoras opcionales
-
-Elegir según el interés real:
 
 - [ ] MusicBrainz.
 - [ ] Importación y exportación CSV.
