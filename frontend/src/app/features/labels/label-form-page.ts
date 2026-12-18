@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LabelRequest } from './label.model';
 import { LabelService } from './label.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-label-form-page',
@@ -76,8 +77,13 @@ export class LabelFormPage {
 
     request$.subscribe({
       next: () => this.router.navigate(id === null ? ['/labels'] : ['/labels', id]),
-      error: () => {
-        this.submitError.set('No se pudo guardar el sello. Revisa los datos e inténtalo de nuevo.');
+      error: (err) => {
+        this.submitError.set(
+          apiErrorMessage(
+            err,
+            'No se pudo guardar el sello. Revisa los datos e inténtalo de nuevo.',
+          ),
+        );
         this.saving.set(false);
       },
     });

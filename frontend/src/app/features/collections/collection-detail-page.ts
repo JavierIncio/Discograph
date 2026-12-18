@@ -5,6 +5,7 @@ import { AlbumSummary } from '../albums/album.model';
 import { AlbumService } from '../albums/album.service';
 import { CollectionAlbum, CollectionResponse } from './collection.model';
 import { CollectionService } from './collection.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-collection-detail-page',
@@ -81,10 +82,8 @@ export class CollectionDetailPage {
           this.albumActionSaving.set(false);
           this.load(collection.id);
         },
-        error: () => {
-          this.albumActionError.set(
-            'No se pudo añadir el álbum. Comprueba que no esté ya en la colección.',
-          );
+        error: (err) => {
+          this.albumActionError.set(apiErrorMessage(err, 'No se pudo añadir el álbum.'));
           this.albumActionSaving.set(false);
         },
       });
@@ -98,7 +97,8 @@ export class CollectionDetailPage {
     this.albumActionError.set(null);
     this.collectionService.removeAlbum(collection.id, album.albumId).subscribe({
       next: () => this.load(collection.id),
-      error: () => this.albumActionError.set('No se pudo quitar el álbum.'),
+      error: (err) =>
+        this.albumActionError.set(apiErrorMessage(err, 'No se pudo quitar el álbum.')),
     });
   }
 
@@ -117,7 +117,8 @@ export class CollectionDetailPage {
     this.albumActionError.set(null);
     this.collectionService.reorderAlbums(collection.id, { albumIds }).subscribe({
       next: () => this.load(collection.id),
-      error: () => this.albumActionError.set('No se pudo reordenar la colección.'),
+      error: (err) =>
+        this.albumActionError.set(apiErrorMessage(err, 'No se pudo reordenar la colección.')),
     });
   }
 

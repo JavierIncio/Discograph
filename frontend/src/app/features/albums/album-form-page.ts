@@ -8,6 +8,7 @@ import { GenreService } from '../genres/genre.service';
 import { GenreResponse } from '../genres/genre.model';
 import { AlbumRequest, ArtistRole, ReleaseType, TrackResponse } from './album.model';
 import { AlbumService } from './album.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-album-form-page',
@@ -236,8 +237,13 @@ export class AlbumFormPage {
     this.submitError.set(null);
     request$.subscribe({
       next: (saved) => this.router.navigate(['/albums', saved.id]),
-      error: () => {
-        this.submitError.set('No se pudo guardar el álbum. Revisa los datos e inténtalo de nuevo.');
+      error: (err) => {
+        this.submitError.set(
+          apiErrorMessage(
+            err,
+            'No se pudo guardar el álbum. Revisa los datos e inténtalo de nuevo.',
+          ),
+        );
         this.saving.set(false);
       },
     });

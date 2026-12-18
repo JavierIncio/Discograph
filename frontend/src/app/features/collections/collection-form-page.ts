@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CollectionRequest } from './collection.model';
 import { CollectionService } from './collection.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-collection-form-page',
@@ -75,9 +76,12 @@ export class CollectionFormPage {
 
     request$.subscribe({
       next: (saved) => this.router.navigate(['/collections', saved.id]),
-      error: () => {
+      error: (err) => {
         this.submitError.set(
-          'No se pudo guardar la colección. Revisa los datos e inténtalo de nuevo.',
+          apiErrorMessage(
+            err,
+            'No se pudo guardar la colección. Revisa los datos e inténtalo de nuevo.',
+          ),
         );
         this.saving.set(false);
       },

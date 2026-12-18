@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GenreRequest, GenreResponse } from './genre.model';
 import { GenreService } from './genre.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-genre-form-page',
@@ -85,9 +86,12 @@ export class GenreFormPage {
 
     request$.subscribe({
       next: (saved) => this.router.navigate(['/genres', saved.id]),
-      error: () => {
+      error: (err) => {
         this.submitError.set(
-          'No se pudo guardar el género. Revisa los datos e inténtalo de nuevo.',
+          apiErrorMessage(
+            err,
+            'No se pudo guardar el género. Revisa los datos e inténtalo de nuevo.',
+          ),
         );
         this.saving.set(false);
       },

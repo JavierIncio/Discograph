@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArtistRequest, ArtistType } from './artist.model';
 import { ArtistService } from './artist.service';
+import { apiErrorMessage } from '../../shared/api-error';
 
 @Component({
   selector: 'app-artist-form-page',
@@ -92,9 +93,12 @@ export class ArtistFormPage {
 
     request$.subscribe({
       next: () => this.router.navigate(id === null ? ['/artists'] : ['/artists', id]),
-      error: () => {
+      error: (err) => {
         this.submitError.set(
-          'No se pudo guardar el artista. Revisa los datos e inténtalo de nuevo.',
+          apiErrorMessage(
+            err,
+            'No se pudo guardar el artista. Revisa los datos e inténtalo de nuevo.',
+          ),
         );
         this.saving.set(false);
       },

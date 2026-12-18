@@ -83,14 +83,16 @@
         <div class="flex items-end">
           <button
             type="submit"
-            [disabled]="albumActionSaving()"
+            [disabled]="albumActionSaving() || albumsNotInCollection().length === 0"
             class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {{ albumActionSaving() ? 'Añadiendo...' : 'Añadir' }}
           </button>
         </div>
       </form>
-
+      @if (availableAlbums().length > 0 && albumsNotInCollection().length === 0) {
+      <p class="mt-3 text-sm text-slate-400">Todos los álbumes del catálogo ya están en esta colección.</p>
+      }
       @if (albumActionError(); as albumMessage) {
       <p class="mt-4 rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-sm text-red-300">{{ albumMessage }}
       </p>
@@ -99,7 +101,7 @@
       @if (current.albums.length === 0) {
       <p class="mt-4 text-slate-400">Esta colección no tiene álbumes.</p>
       } @else {
-      <div class="mt-4 overflow-hidden rounded-lg border border-slate-800">
+      <div class="mt-4 overflow-x-auto rounded-lg border border-slate-800">
         <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
           <thead class="bg-slate-900/80 text-slate-400">
             <tr>
