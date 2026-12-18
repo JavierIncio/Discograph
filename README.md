@@ -773,4 +773,5 @@ Dejaría la autenticación, MusicBrainz, el inventario físico avanzado y las es
 ## 15. Desarrollo local
 
 Instrucciones de instalación, arranque, pruebas y convenciones en
-[`docs/development.md`](docs/development.md).
+[`docs/development.md`](docs/development.md). El despliegue con Docker Compose
+de producción está en [`docs/deployment.md`](docs/deployment.md).

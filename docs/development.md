@@ -188,3 +188,9 @@ No uses `--dangerously-allow-all-scripts`. Si `ng new` falla con **EALLOWSCRIPTS
 - Backend organizado por módulos (artist, album, track, release, genre, label, collection) con controller, service, repository, dto y model.
 - DTOs separados de las entidades JPA; los controladores no acceden a repositorios de otros módulos.
 - Migraciones Flyway inmutables una vez aplicadas.
+
+## Despliegue / producción
+
+Para levantar el stack completo (PostgreSQL + API + frontend servido por nginx),
+consulta [deployment.md](deployment.md). El `docker-compose.yml` de desarrollo
+solo levanta la base de datos.
