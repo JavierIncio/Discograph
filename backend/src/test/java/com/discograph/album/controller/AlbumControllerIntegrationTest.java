@@ -53,6 +53,10 @@ class AlbumControllerIntegrationTest {
 
     @BeforeEach
     void cleanDatabase() {
+        jdbcTemplate.update("DELETE FROM collection_album");
+        jdbcTemplate.update("DELETE FROM collection");
+        jdbcTemplate.update("DELETE FROM release");
+        jdbcTemplate.update("DELETE FROM label");
         jdbcTemplate.update("DELETE FROM track_artist");
         jdbcTemplate.update("DELETE FROM track");
         jdbcTemplate.update("DELETE FROM album_artist");
@@ -255,5 +259,50 @@ class AlbumControllerIntegrationTest {
 
         mockMvc.perform(get("/api/albums/{id}", saved.getId()))
             .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void listAlbumsSupportsFormatLabelAndCollectionFilters() throws Exception {
+        Long labelId = jdbcTemplate.queryForObject("""
+            INSERT INTO label (name) VALUES ('Harvest') RETURNING id
+            """, Long.class);
+        Long otherLabelId = jdbcTemplate.queryForObject("""
+            INSERT INTO label (name) VALUES ('Vertigo') RETURNING id
+            """, Long.class);
+
+        Album vinylAlbum = albumRepository.save(new Album("Vinyl album"));
+        Album cdAlbum = albumRepository.save(new Album("CD album"));
+
+        jdbcTemplate.update("""
+            INSERT INTO release (album_id, label_id, format, media_count)
+            VALUES (?, ?, 'VINYL', 1)
+            """, vinylAlbum.getId(), labelId);
+        jdbcTemplate.update("""
+            INSERT INTO release (album_id, label_id, format, media_count)
+            VALUES (?, ?, 'CD', 1)
+            """, cdAlbum.getId(), otherLabelId);
+
+        Long collectionId = jdbcTemplate.queryForObject("""
+            INSERT INTO collection (name) VALUES ('Favoritos') RETURNING id
+            """, Long.class);
+        jdbcTemplate.update("""
+            INSERT INTO collection_album (collection_id, album_id, position)
+            VALUES (?, ?, 0)
+            """, collectionId, vinylAlbum.getId());
+
+        mockMvc.perform(get("/api/albums").param("format", "VINYL"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.content", hasSize(1)))
+            .andExpect(jsonPath("$.content[0].title").value("Vinyl album"));
+
+        mockMvc.perform(get("/api/albums").param("labelId", labelId.toString()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.content", hasSize(1)))
+            .andExpect(jsonPath("$.content[0].title").value("Vinyl album"));
+
+        mockMvc.perform(get("/api/albums").param("collectionId", collectionId.toString()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.content", hasSize(1)))
+            .andExpect(jsonPath("$.content[0].title").value("Vinyl album"));
     }
 }

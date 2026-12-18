@@ -19,8 +19,11 @@ import com.discograph.album.model.TrackArtist;
 import com.discograph.album.repository.AlbumRepository;
 import com.discograph.artist.model.Artist;
 import com.discograph.artist.repository.ArtistRepository;
+import com.discograph.collection.model.CollectionAlbum;
 import com.discograph.genre.model.Genre;
 import com.discograph.genre.repository.GenreRepository;
+import com.discograph.release.model.Release;
+import com.discograph.release.model.ReleaseFormat;
 import com.discograph.shared.exception.BadRequestException;
 import com.discograph.shared.exception.ResourceNotFoundException;
 import com.discograph.shared.web.PageRequests;
@@ -28,6 +31,8 @@ import com.discograph.shared.web.PageResponse;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -64,12 +69,15 @@ public class AlbumService {
     @Transactional(readOnly = true)
     public PageResponse<AlbumSummary> findAll(String search, Long artistId, Long genreId,
                                               ReleaseType releaseType, Integer yearFrom, Integer yearTo,
+                                              ReleaseFormat format, Long labelId, Long collectionId,
                                               Pageable pageable) {
         if (yearFrom != null && yearTo != null && yearFrom > yearTo) {
             throw new BadRequestException("'yearFrom' must be less than or equal to 'yearTo'");
         }
         Pageable validated = PageRequests.of(pageable, SORTABLE_FIELDS, DEFAULT_SORT);
-        Page<Album> result = albumRepository.findAll(filter(search, artistId, genreId, releaseType, yearFrom, yearTo), validated);
+        Page<Album> result = albumRepository.findAll(
+            filter(search, artistId, genreId, releaseType, yearFrom, yearTo, format, labelId, collectionId),
+            validated);
         return PageResponse.from(result, this::toSummary);
     }
 
@@ -79,7 +87,8 @@ public class AlbumService {
             .orElseThrow(() -> new ResourceNotFoundException("Artist not found: " + artistId));
         Pageable validated = PageRequests.of(pageable, SORTABLE_FIELDS,
             Sort.by(Sort.Order.asc("originalReleaseDate")));
-        Page<Album> result = albumRepository.findAll(filter(null, artistId, null, null, null, null), validated);
+        Page<Album> result = albumRepository.findAll(
+            filter(null, artistId, null, null, null, null, null, null, null), validated);
         return PageResponse.from(result, this::toSummary);
     }
 
@@ -220,7 +229,8 @@ public class AlbumService {
     }
 
     private Specification<Album> filter(String search, Long artistId, Long genreId,
-                                        ReleaseType releaseType, Integer yearFrom, Integer yearTo) {
+                                        ReleaseType releaseType, Integer yearFrom, Integer yearTo,
+                                        ReleaseFormat format, Long labelId, Long collectionId) {
         return (root, query, cb) -> {
             if (query != null) {
                 query.distinct(true);
@@ -255,6 +265,31 @@ public class AlbumService {
                 predicates.add(cb.lessThanOrEqualTo(
                     cb.function("date_part", Double.class, cb.literal("year"), root.get("originalReleaseDate")),
                     yearTo.doubleValue()));
+            }
+            if (format != null || labelId != null) {
+                Subquery<Long> releaseSub = query.subquery(Long.class);
+                Root<Release> release = releaseSub.from(Release.class);
+                List<Predicate> releasePredicates = new ArrayList<>();
+                releasePredicates.add(cb.equal(release.get("album").get("id"), root.get("id")));
+                if (format != null) {
+                    releasePredicates.add(cb.equal(release.get("format"), format));
+                }
+                if (labelId != null) {
+                    releasePredicates.add(cb.equal(release.get("label").get("id"), labelId));
+                }
+                releaseSub.select(release.get("id"))
+                    .where(releasePredicates.toArray(new Predicate[0]));
+                predicates.add(cb.exists(releaseSub));
+            }
+            if (collectionId != null) {
+                Subquery<Long> collectionSub = query.subquery(Long.class);
+                Root<CollectionAlbum> collectionAlbum = collectionSub.from(CollectionAlbum.class);
+                collectionSub.select(collectionAlbum.get("id").get("albumId"))
+                    .where(
+                        cb.equal(collectionAlbum.get("id").get("albumId"), root.get("id")),
+                        cb.equal(collectionAlbum.get("id").get("collectionId"), collectionId)
+                    );
+                predicates.add(cb.exists(collectionSub));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

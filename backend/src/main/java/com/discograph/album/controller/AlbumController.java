@@ -5,6 +5,7 @@ import com.discograph.album.dto.AlbumRequest;
 import com.discograph.album.dto.AlbumSummary;
 import com.discograph.album.model.ReleaseType;
 import com.discograph.album.service.AlbumService;
+import com.discograph.release.model.ReleaseFormat;
 import com.discograph.shared.web.PageResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
@@ -41,8 +42,12 @@ public class AlbumController {
         @RequestParam(required = false) ReleaseType releaseType,
         @RequestParam(required = false) Integer yearFrom,
         @RequestParam(required = false) Integer yearTo,
+        @RequestParam(required = false) ReleaseFormat format,
+        @RequestParam(required = false) Long labelId,
+        @RequestParam(required = false) Long collectionId,
         Pageable pageable) {
-        return service.findAll(search, artistId, genreId, releaseType, yearFrom, yearTo, pageable);
+        return service.findAll(search, artistId, genreId, releaseType, yearFrom, yearTo,
+            format, labelId, collectionId, pageable);
     }
 
     @GetMapping("/{id}")
