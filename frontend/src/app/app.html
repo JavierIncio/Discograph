@@ -1,36 +1,59 @@
 <div class="min-h-screen bg-slate-950 text-slate-100">
-  <header class="border-b border-slate-800 bg-slate-950/90">
+  <header class="relative border-b border-slate-800 bg-slate-950/90">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
       <a
         routerLink="/artists"
         class="text-lg font-semibold tracking-tight text-slate-100"
+        (click)="closeMenu()"
       >Discograph</a>
-      <nav class="flex items-center gap-4 text-sm">
-        <a
-          routerLink="/artists"
-          routerLinkActive="!text-emerald-400"
-          class="text-slate-300 transition hover:text-slate-100"
-        >Artistas</a>
-        <a
-          routerLink="/albums"
-          routerLinkActive="!text-emerald-400"
-          class="text-slate-300 transition hover:text-slate-100"
-        >Álbumes</a>
-        <a
-          routerLink="/labels"
-          routerLinkActive="!text-emerald-400"
-          class="text-slate-300 transition hover:text-slate-100"
-        >Sellos</a>
-        <a
-          routerLink="/genres"
-          routerLinkActive="!text-emerald-400"
-          class="text-slate-300 transition hover:text-slate-100"
-        >Géneros</a>
-        <a
-          routerLink="/collections"
-          routerLinkActive="!text-emerald-400"
-          class="text-slate-300 transition hover:text-slate-100"
-        >Colecciones</a>
+
+      <button
+        type="button"
+        class="inline-flex items-center rounded-md border border-slate-700 px-3 py-2 text-sm text-slate-200 transition hover:border-slate-500 hover:text-white sm:hidden"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="main-nav"
+      >
+        {{ menuOpen() ? 'Cerrar' : 'Menú' }}
+      </button>
+
+      <nav
+        id="main-nav"
+        class="absolute left-0 right-0 top-full z-20 border-b border-slate-800 bg-slate-950 px-6 py-4 sm:static sm:z-auto sm:block sm:border-0 sm:bg-transparent sm:p-0"
+        [class.hidden]="!menuOpen()"
+      >
+        <div class="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:gap-4">
+          <a
+            routerLink="/artists"
+            routerLinkActive="!text-emerald-400"
+            class="text-slate-300 transition hover:text-slate-100"
+            (click)="closeMenu()"
+          >Artistas</a>
+          <a
+            routerLink="/albums"
+            routerLinkActive="!text-emerald-400"
+            class="text-slate-300 transition hover:text-slate-100"
+            (click)="closeMenu()"
+          >Álbumes</a>
+          <a
+            routerLink="/labels"
+            routerLinkActive="!text-emerald-400"
+            class="text-slate-300 transition hover:text-slate-100"
+            (click)="closeMenu()"
+          >Sellos</a>
+          <a
+            routerLink="/genres"
+            routerLinkActive="!text-emerald-400"
+            class="text-slate-300 transition hover:text-slate-100"
+            (click)="closeMenu()"
+          >Géneros</a>
+          <a
+            routerLink="/collections"
+            routerLinkActive="!text-emerald-400"
+            class="text-slate-300 transition hover:text-slate-100"
+            (click)="closeMenu()"
+          >Colecciones</a>
+        </div>
       </nav>
     </div>
   </header>
