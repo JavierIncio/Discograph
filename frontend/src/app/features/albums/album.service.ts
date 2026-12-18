@@ -15,13 +15,27 @@ export class AlbumService {
   private readonly http = inject(HttpClient);
 
   list(
-    params: { search?: string; page?: number; size?: number; sort?: string } = {},
+    params: {
+      search?: string;
+      page?: number;
+      size?: number;
+      sort?: string;
+      genreId?: number;
+      format?: string;
+      labelId?: number;
+      collectionId?: number;
+    } = {},
   ): Observable<PageResponse<AlbumSummary>> {
     let httpParams = new HttpParams();
     if (params.search) httpParams = httpParams.set('search', params.search);
     if (params.page !== undefined) httpParams = httpParams.set('page', params.page);
     if (params.size !== undefined) httpParams = httpParams.set('size', params.size);
     if (params.sort) httpParams = httpParams.set('sort', params.sort);
+    if (params.genreId !== undefined) httpParams = httpParams.set('genreId', params.genreId);
+    if (params.format) httpParams = httpParams.set('format', params.format);
+    if (params.labelId !== undefined) httpParams = httpParams.set('labelId', params.labelId);
+    if (params.collectionId !== undefined)
+      httpParams = httpParams.set('collectionId', params.collectionId);
     return this.http.get<PageResponse<AlbumSummary>>('/api/albums', { params: httpParams });
   }
 

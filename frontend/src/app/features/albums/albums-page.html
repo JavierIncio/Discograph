@@ -5,23 +5,76 @@
       <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">Álbumes</h1>
     </div>
 
-    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-      <label class="w-full sm:w-72">
-        <span class="sr-only">Buscar álbumes</span>
-        <input
-          #searchInput
-          type="search"
-          placeholder="Buscar por título o artista..."
-          class="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500"
-          (input)="onSearch(searchInput.value)"
-        />
-      </label>
-      <a
-        routerLink="/albums/new"
-        class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
+    <a
+      routerLink="/albums/new"
+      class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
+    >
+      Nuevo álbum
+    </a>
+  </div>
+
+  <div class="mb-6 grid gap-3 rounded-lg border border-slate-800 bg-slate-900/40 p-4 md:grid-cols-4">
+    <label class="md:col-span-2">
+      <span class="mb-1 block text-xs text-slate-400">Buscar</span>
+      <input
+        type="search"
+        [value]="search()"
+        placeholder="Título o artista..."
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500"
+        (input)="onSearch($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      <span class="mb-1 block text-xs text-slate-400">Formato (edición)</span>
+      <select
+        [value]="selectedFormat()"
+        (change)="onFormatChange($any($event.target).value)"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
       >
-        Nuevo álbum
-      </a>
+        <option value="">Todos</option>
+        @for (format of formats; track format) {
+        <option [value]="format">{{ format }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span class="mb-1 block text-xs text-slate-400">Sello (edición)</span>
+      <select
+        [value]="selectedLabelId() ?? ''"
+        (change)="onLabelChange($any($event.target).value)"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+      >
+        <option value="">Todos</option>
+        @for (label of labels(); track label.id) {
+        <option [value]="label.id">{{ label.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span class="mb-1 block text-xs text-slate-400">Colección</span>
+      <select
+        [value]="selectedCollectionId() ?? ''"
+        (change)="onCollectionChange($any($event.target).value)"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+      >
+        <option value="">Todas</option>
+        @for (collection of collections(); track collection.id) {
+        <option [value]="collection.id">{{ collection.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="flex items-end">
+      <button
+        type="button"
+        (click)="clearFilters()"
+        class="rounded-md border border-slate-700 px-4 py-2 text-sm text-slate-200 transition hover:border-slate-500"
+      >
+        Limpiar filtros
+      </button>
     </div>
   </div>
 
@@ -31,7 +84,7 @@
   <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
   } @else if (albums().length === 0) {
   <p class="rounded-md border border-slate-800 bg-slate-900/60 px-4 py-6 text-slate-400">
-    No hay álbumes todavía.
+    No hay álbumes para los filtros seleccionados.
   </p>
   } @else {
   <div class="overflow-hidden rounded-lg border border-slate-800">
@@ -58,7 +111,7 @@
           </td>
           <td class="px-4 py-3 text-slate-300">{{ artistNames(album) }}</td>
           <td class="px-4 py-3 text-slate-300">{{ album.releaseType }}</td>
-          <td class="px-4 py-3 text-slate-300">{{ album.originalReleaseDate?.slice(0, 4) ?? '—' }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ album.originalReleaseDate?.slice(0, 4) ?? '-' }}</td>
           <td class="px-4 py-3 text-slate-300">{{ genreNames(album) }}</td>
         </tr>
         }
