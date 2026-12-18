@@ -28,13 +28,12 @@ marcha y tests verdes.
 
 - **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** d261102 feat(frontend): add collection management pages.
+- **Último commit:** 75b45a2 feat(frontend): add combined album filters.
   (Actualizar este hash al final de cada sesión.)
 - **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
-- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels). Tests backend tras Fase 4.1: **58 verdes**.
-- **Estado Fase 4 (en curso):** géneros completos (API + UI /genres) y clasificación de álbumes por género. Colecciones completas: backend CRUD + gestión de álbumes (añadir/quitar/reordenar) + frontend /collections.
-- **Pendiente de Fase 4:** filtros combinados en listado de álbumes (ormat, labelId, collectionId).
-- **Próximo paso:** 1) commitear esta actualización (docs: track collection progress). 2) Implementar filtros combinados de álbumes: ampliar GET /api/albums con ormat, labelId, collectionId (servicio/repositorio + tests) y luego añadir controles de filtro en lbums-page.
+- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels).
+- **Estado Fase 4 (completa):** géneros (API + UI /genres), clasificación de álbumes por género, colecciones (API + UI /collections, añadir/quitar/reordenar) y filtros combinados de álbumes (ormat, labelId, collectionId + búsqueda). Tests backend: **59 verdes**.
+- **Próximo paso (Fase 5 — pulido y calidad):** 1) commitear esta actualización (docs: close phase 4 progress). 2) Elegir primer bloque de Fase 5: validar UX de errores/estados vacíos/carga, revisar responsive, y añadir datos de ejemplo/seed de desarrollo (Flyway V2__seed_dev_data.sql opcional o script manual) + pruebas de flujo completo. Confirmar con el usuario qué bloque priorizar.
 - Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
 ## Stack y versiones verificadas
 

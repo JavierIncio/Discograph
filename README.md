@@ -666,7 +666,7 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 - [x] Clasificación de álbumes.
 - [x] Crear colecciones.
 - [x] Añadir, retirar y ordenar álbumes.
-- [ ] Filtros combinados.
+- [x] Filtros combinados.
 
 **Entregable:** biblioteca personal organizada.
 
