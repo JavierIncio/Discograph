@@ -18,11 +18,15 @@ el contrato HTTP en [api-contract.md](api-contract.md).
 
 ```text
 Discograph/
-├── backend/            API Spring Boot
-│   └── src/main/resources/db/migration/   Migraciones Flyway
-├── frontend/           Aplicación Angular
-├── docs/               Modelo, contrato y guía de desarrollo
-├── docker-compose.yml  PostgreSQL de desarrollo
+├── backend/                                API Spring Boot (monolito modular)
+│   └── src/main/resources/db/migration/    Migraciones Flyway
+├── frontend/                               Aplicación Angular (standalone + signals)
+│   └── src/app/
+│       ├── core/                           Servicios base (ping)
+│       ├── features/                       artists, albums, labels, releases, genres, collections
+│       └── shared/                         Helpers compartidos (api-error)
+├── docs/                                   Modelo, contrato, desarrollo y seed
+├── docker-compose.yml                      PostgreSQL de desarrollo
 └── README.md
 ```
 
@@ -95,6 +99,39 @@ Las credenciales del compose son solo para desarrollo local.
       docker compose down -v
   ```
 
+### Datos de demostración
+
+El repo incluye `docs/seed-dev-data.sql`. **Borra los datos actuales** y deja un
+escenario pequeño y completo: 2 artistas (Pink Floyd, David Gilmour), 3 géneros
+jerárquicos, 1 sello (Harvest), 2 álbumes con 5 pistas y créditos multiartista,
+2 ediciones (VINYL/CD) y 1 colección (“Favoritos”) con un álbum.
+
+Para cargarlo con Docker en marcha:
+
+```cmd
+    Get-Content -Raw docs/seed-dev-data.sql | docker compose exec -T postgres psql -U discograph -d discograph -v ON*ERROR_STOP=1
+```
+
+Comprobación rápida:
+
+```cmd
+  docker compose exec postgres psql -U discograph -d discograph -c "SELECT 'artists' t, count(_) FROM artist UNION ALL SELECT 'albums', count(_) FROM album UNION ALL SELECT 'tracks', count(_) FROM track UNION ALL SELECT 'releases', count(_) FROM release UNION ALL SELECT 'genres', count(_) FROM genre UNION ALL SELECT 'labels', count(_) FROM label UNION ALL SELECT 'collections', count(*) FROM collection UNION ALL SELECT 'collection*album', count(\*) FROM collection_album ORDER BY 1;"
+```
+
+**Resultado esperado:** artists=2, albums=2, tracks=5, releases=2, genres=3, labels=1, collections=1, collection_album=1.
+
+> El seed es manual y no forma parte de Flyway: así las migraciones siguen
+> siendo solo esquema y los datos de ejemplo no se mezclan con la BD real.
+
+### Recorrido de uso recomendado
+
+1. **Artistas:** /artists → abrir Pink Floyd → revisar su discografía.
+2. **Álbumes:** /albums → filtrar por formato (Vinyl), sello (Harvest) o colección (Favoritos); abrir un álbum para ver pistas, ediciones y géneros.
+3. **Géneros:** /genres → crear uno con padre; intentar duplicar “rock” para ver el error de conflicto.
+4. **Sellos:** /labels → CRUD de sellos.
+5. **Colecciones:** /collections → abrir “Favoritos”, añadir/quitar álbumes y reordenar con “Subir/Bajar”.
+6. **Navegación:** en móvil, el botón “Menú” despliega los enlaces.
+
 ## Pruebas
 
 ### Backend
@@ -143,6 +180,7 @@ No uses `--dangerously-allow-all-scripts`. Si `ng new` falla con **EALLOWSCRIPTS
 | Port 8080 is already in use                                             | Arranca con `$env:SERVER_PORT="8081"` y actualiza el proxy de Angular.                                |
 | `4200/api` devuelve 504                                                 | El backend está caído o `proxy.conf.json` no está en architect > serve > options.                     |
 | `npm install` se queja de _EALLOWSCRIPTS_                               | Ver la sección de scripts de npm.                                                                     |
+| El seed dice relation "..." does not exist                              | Flyway aún no ha aplicado V1: arranca el backend una vez antes de cargar el seed.                     |
 
 ## Convenciones de desarrollo
 
