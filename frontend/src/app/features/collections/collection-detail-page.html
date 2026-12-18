@@ -1,0 +1,164 @@
+<section class="mx-auto max-w-5xl px-6 py-10">
+  <div class="mb-8">
+    <a
+      routerLink="/collections"
+      class="text-sm text-slate-400 transition hover:text-slate-200"
+    >← Volver a colecciones</a>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando colección...</p>
+  } @else if (error(); as message) {
+  <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-red-300">{{ message }}</p>
+  } @else if (collection(); as current) {
+  <div class="space-y-8">
+    <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Colección</p>
+          <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-100">{{ current.name }}</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            [routerLink]="['/collections', current.id, 'edit']"
+            class="rounded-md border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            Editar
+          </a>
+          <button
+            type="button"
+            (click)="deleteCollection()"
+            [disabled]="deleting()"
+            class="rounded-md border border-red-900 px-4 py-2 text-sm font-medium text-red-300 transition hover:bg-red-950/40 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ deleting() ? 'Eliminando...' : 'Eliminar' }}
+          </button>
+        </div>
+      </div>
+
+      <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <dt class="text-sm text-slate-400">Descripción</dt>
+          <dd class="mt-1 whitespace-pre-line text-slate-100">{{ current.description || '—' }}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm text-slate-400">Imagen</dt>
+          <dd class="mt-1 break-all text-slate-100">{{ current.coverImageUrl || '—' }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-lg font-medium text-slate-100">Álbumes</h2>
+        <p class="text-sm text-slate-400">{{ current.albums.length }} en la colección</p>
+      </div>
+
+      <form
+        [formGroup]="addAlbumForm"
+        (ngSubmit)="addAlbum()"
+        class="mt-4 grid gap-3 rounded-md border border-slate-800 p-4 sm:grid-cols-[1fr_1fr_auto]"
+      >
+        <div>
+          <label class="mb-1 block text-xs text-slate-400">Álbum</label>
+          <select
+            formControlName="albumId"
+            class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+          >
+            <option [ngValue]="null">Selecciona un álbum</option>
+            @for (album of albumsNotInCollection(); track album.id) {
+            <option [ngValue]="album.id">{{ album.title }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs text-slate-400">Notas</label>
+          <input
+            type="text"
+            formControlName="notes"
+            class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+          />
+        </div>
+        <div class="flex items-end">
+          <button
+            type="submit"
+            [disabled]="albumActionSaving()"
+            class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ albumActionSaving() ? 'Añadiendo...' : 'Añadir' }}
+          </button>
+        </div>
+      </form>
+
+      @if (albumActionError(); as albumMessage) {
+      <p class="mt-4 rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-sm text-red-300">{{ albumMessage }}
+      </p>
+      }
+
+      @if (current.albums.length === 0) {
+      <p class="mt-4 text-slate-400">Esta colección no tiene álbumes.</p>
+      } @else {
+      <div class="mt-4 overflow-hidden rounded-lg border border-slate-800">
+        <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400">
+            <tr>
+              <th class="px-4 py-3 font-medium">#</th>
+              <th class="px-4 py-3 font-medium">Álbum</th>
+              <th class="px-4 py-3 font-medium">Notas</th>
+              <th class="px-4 py-3 font-medium">Orden</th>
+              <th class="px-4 py-3 font-medium">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            @for (album of current.albums; track album.albumId; let i = $index) {
+            <tr>
+              <td class="px-4 py-3 text-slate-400">{{ i + 1 }}</td>
+              <td class="px-4 py-3">
+                <a
+                  [routerLink]="['/albums', album.albumId]"
+                  class="text-slate-100 underline decoration-slate-700 underline-offset-4 hover:text-emerald-400"
+                >
+                  {{ album.title }}
+                </a>
+              </td>
+              <td class="px-4 py-3 text-slate-300">{{ album.notes || '—' }}</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    (click)="moveAlbum(album, -1)"
+                    [disabled]="i === 0"
+                    class="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300 disabled:opacity-40"
+                  >
+                    Subir
+                  </button>
+                  <button
+                    type="button"
+                    (click)="moveAlbum(album, 1)"
+                    [disabled]="i === current.albums.length - 1"
+                    class="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300 disabled:opacity-40"
+                  >
+                    Bajar
+                  </button>
+                </div>
+              </td>
+              <td class="px-4 py-3">
+                <button
+                  type="button"
+                  (click)="removeAlbum(album)"
+                  class="rounded-md border border-red-900 px-3 py-1.5 text-xs font-medium text-red-300 transition hover:bg-red-950/40"
+                >
+                  Quitar
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</section>

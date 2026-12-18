@@ -1,0 +1,82 @@
+<section class="mx-auto max-w-3xl px-6 py-10">
+  <div class="mb-8">
+    <a
+      routerLink="/collections"
+      class="text-sm text-slate-400 transition hover:text-slate-200"
+    >← Volver a colecciones</a>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-100">
+      {{ isEdit() ? 'Editar colección' : 'Nueva colección' }}
+    </h1>
+  </div>
+
+  @if (loading()) {
+  <p class="text-slate-400">Cargando colección...</p>
+  } @else {
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    class="space-y-6 rounded-lg border border-slate-800 bg-slate-900/40 p-6"
+  >
+    <div>
+      <label
+        for="name"
+        class="mb-1 block text-sm font-medium text-slate-200"
+      >Nombre *</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        maxlength="255"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+      />
+      @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+      <p class="mt-1 text-sm text-red-400">El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label
+        for="coverImageUrl"
+        class="mb-1 block text-sm font-medium text-slate-200"
+      >URL de portada</label>
+      <input
+        id="coverImageUrl"
+        type="url"
+        formControlName="coverImageUrl"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+      />
+    </div>
+
+    <div>
+      <label
+        for="description"
+        class="mb-1 block text-sm font-medium text-slate-200"
+      >Descripción</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="5"
+        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+      ></textarea>
+    </div>
+
+    @if (submitError(); as message) {
+    <p class="rounded-md border border-red-900 bg-red-950/40 px-4 py-3 text-sm text-red-300">{{ message }}</p>
+    }
+
+    <div class="flex items-center gap-3">
+      <button
+        type="submit"
+        [disabled]="saving()"
+        class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {{ saving() ? 'Guardando...' : (isEdit() ? 'Guardar cambios' : 'Crear colección') }}
+      </button>
+      <a
+        routerLink="/collections"
+        class="text-sm text-slate-400 transition hover:text-slate-200"
+      >Cancelar</a>
+    </div>
+  </form>
+  }
+</section>

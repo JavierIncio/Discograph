@@ -11,6 +11,9 @@ import { LabelDetailPage } from './features/labels/label-detail-page';
 import { GenresPage } from './features/genres/genres-page';
 import { GenreFormPage } from './features/genres/genre-form-page';
 import { GenreDetailPage } from './features/genres/genre-detail-page';
+import { CollectionsPage } from './features/collections/collections-page';
+import { CollectionFormPage } from './features/collections/collection-form-page';
+import { CollectionDetailPage } from './features/collections/collection-detail-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'artists' },
@@ -30,5 +33,9 @@ export const routes: Routes = [
   { path: 'genres/new', component: GenreFormPage },
   { path: 'genres/:id', component: GenreDetailPage },
   { path: 'genres/:id/edit', component: GenreFormPage },
+  { path: 'collections', component: CollectionsPage },
+  { path: 'collections/new', component: CollectionFormPage },
+  { path: 'collections/:id', component: CollectionDetailPage },
+  { path: 'collections/:id/edit', component: CollectionFormPage },
   { path: '**', redirectTo: 'artists' },
 ];
