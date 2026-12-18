@@ -672,9 +672,9 @@ El objetivo no es acumular pruebas, sino cubrir las reglas de dominio y los fluj
 
 ### Fase 5 --- Calidad y publicación
 
-- [ ] Completar pruebas unitarias y de integración.
-- [ ] Mejorar accesibilidad y responsive design.
-- [ ] Añadir datos de demostración.
+- [x] Completar pruebas unitarias y de integración.
+- [x] Mejorar accesibilidad y responsive design.
+- [x] Añadir datos de demostración.
 - [ ] Documentar instalación y uso.
 - [ ] Preparar Docker Compose de producción o despliegue.
 - [ ] Publicar capturas y descripción del proyecto en el portfolio.

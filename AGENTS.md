@@ -26,15 +26,16 @@ marcha y tests verdes.
 
 ## Snapshot
 
-- **Repositorio:** D:\_REPOSITORIOS\Discograph, rama main.
+- **Repositorio:** D:\_REPOSITORIOS\Discograph, rama `main`.
 - **Producto:** archivo musical personal (no streaming ni red social). Monolito modular Spring Boot + Angular + PostgreSQL.
-- **Último commit:** 75b45a2 feat(frontend): add combined album filters.
+- **Último commit:** 0840980 feat(frontend): add mobile menu and responsive tables.
   (Actualizar este hash al final de cada sesión.)
-- **Estado Fase 2 (completa):** artistas y álbumes con CRUD + listado/búsqueda/paginación + formularios/detalle completos. Discografía de artista en detalle (GET /api/artists/{id}/albums) y roles multiartista en formulario de álbum.
-- **Estado Fase 3 (base completa):** backend de label y elease con CRUD + validación + tests. Frontend: ediciones en detalle de álbum y CRUD de sellos en UI (/labels).
-- **Estado Fase 4 (completa):** géneros (API + UI /genres), clasificación de álbumes por género, colecciones (API + UI /collections, añadir/quitar/reordenar) y filtros combinados de álbumes (ormat, labelId, collectionId + búsqueda). Tests backend: **59 verdes**.
-- **Próximo paso (Fase 5 — pulido y calidad):** 1) commitear esta actualización (docs: close phase 4 progress). 2) Elegir primer bloque de Fase 5: validar UX de errores/estados vacíos/carga, revisar responsive, y añadir datos de ejemplo/seed de desarrollo (Flyway V2__seed_dev_data.sql opcional o script manual) + pruebas de flujo completo. Confirmar con el usuario qué bloque priorizar.
+- **Estado Fase 2/3/4:** completas. Artistas/álbumes con CRUD, discografía y roles; label/release con CRUD y UI; géneros y colecciones completos (API + UI); filtros combinados de álbumes (ormat, labelId, collectionId). Tests backend: **59 verdes**.
+- **Estado Fase 5 (en curso):** UX/validación (helper piErrorMessage, acciones de colección protegidas), responsive (tablas scrollables, menú móvil) y seed manual cargado en BD (2 artistas, 2 álbumes, 5 pistas, 2 ediciones, 3 géneros, 1 sello, 1 colección). Recorrido E2E manual verificado OK.
+- **Pendiente de Fase 5:** documentar instalación/uso final, Docker Compose de producción (o despliegue) y portfolio (capturas + descripción).
+- **Próximo paso:** 1) commitear esta actualización (docs: track phase 5 progress). 2) Mejorar docs/development.md con arranque seed/verificación y crear docker-compose.prod.yml (o documentar despliegue), según prioridad del usuario.
 - Árbol limpio tras el commit de memoria. Los checkboxes del roadmap están en README.md §11.
+
 ## Stack y versiones verificadas
 
 | Pieza              | Versión / nota                                                                  |
